@@ -50,6 +50,8 @@ test("the built page is complete", async () => {
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), `link to missing section #${id}`);
   for (const [, src] of html.matchAll(/(?:<img src|<link [^>]*href)="((?!https?:)[^"]+)"/g)) await stat(path.join(out, src));
+  // The hero is pinned while scrolling, so a "#top" link must point at the block around it
+  assert.match(html, /class="opening" id="top"/);
   assert.ok(html.length < 150_000, "the page has grown past 150 KB");
   await stat(path.join(out, "404.html"));
 });

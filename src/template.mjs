@@ -94,8 +94,8 @@ ${css}</style>
 </header>
 
 <main id="main">
-<div class="opening">
-<section class="hero" id="top" data-tone="black">
+<div class="opening" id="top">
+<section class="hero" data-tone="black">
   <div class="hero-stage">
     <div class="bull" data-metal="images/bull-metal.webp">${logo({ title: `${s.name} logo: a bull charging up a rising chart` })}</div>
     <div class="hero-text">
@@ -186,10 +186,16 @@ ${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-
 </main>
 
 <footer class="site-footer" id="contact" data-tone="black">
-  <div class="footer-brand">${logo()}<p>${esc(s.name)}<br>${esc(s.school)}</p></div>
-  <address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(s.phone.replace(/\D/g, ""))}">${esc(s.phone)}</a>` : ""}</address>
-  <p>${s.address.map(esc).join("<br>")}</p>
-  <p class="legal">© ${today.slice(0, 4)} ${esc(s.name)}</p>
+  <div class="footer-main">
+    <address><h2>Contact</h2><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(s.phone.replace(/\D/g, ""))}">${esc(s.phone)}</a>` : ""}</address>
+    <a class="footer-brand" href="#top" aria-label="${esc(s.name)}, back to top">${logo()}<strong>${esc(s.name)}</strong><span>${esc(s.school)}</span></a>
+    <div class="footer-place"><h2>Location</h2><p>${s.address.map(esc).join("<br>")}</p></div>
+  </div>
+  <div class="footer-bar">
+    <p>© ${today.slice(0, 4)} ${esc(s.name)}</p>
+    <ul>${each([...nav, ["Apply", "apply"]], ([label, id]) => `<li><a href="#${id}">${label}</a></li>`)}</ul>
+    <a href="#top">Back to top</a>
+  </div>
 </footer>
 <script type="module">
 ${js}</script>
