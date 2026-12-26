@@ -1,8 +1,8 @@
 // The metal bull. The picture bull-metal.webp stores the logo's sculpted surface
 // (which way each point faces), and this lights it live on the graphics card.
 // If anything here isn't supported, the plain logo underneath stays visible.
-const ARRIVAL_WAIT = 2000; // milliseconds of calm after everything has loaded
-const ARRIVAL_TIME = 3400; // how long the light takes to run out and settle
+const ARRIVAL_WAIT = 700; // milliseconds of calm after everything has loaded
+const ARRIVAL_TIME = 1900; // how long the light takes to run out and settle
 
 let bullPicture;
 const loadBull = (url) => bullPicture ??= fetch(url).then((r) => {
