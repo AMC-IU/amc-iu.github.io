@@ -76,6 +76,7 @@ export function renderPage(c, { today, css, js }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/bull-metal.webp" as="fetch" type="image/webp" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <style>
 ${css}</style>
@@ -86,7 +87,7 @@ ${css}</style>
 
 <header class="site-header">
   <a class="brand" href="#top" aria-label="${esc(s.name)}, back to top">${logo()}<span>${esc(s.name)}</span></a>
-  <button class="menu-button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i></button>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i></button>
   <nav id="site-nav" aria-label="Main">
     ${each(nav, ([t, id]) => `<a href="#${id}">${t}</a>`)}
     <a class="nav-apply" href="#apply">Apply</a>
@@ -142,8 +143,8 @@ ${css}</style>
 <section class="tracks" id="tracks" data-tone="black">
   <h2 data-watch>${line(tracks.heading)}</h2>
   <div class="track-list"><i class="marker" aria-hidden="true"></i><ul>${each(tracks.tracks, (t, i) => `
-    <li class="${i ? "" : "open"}"><h3><button id="track-${i}" aria-expanded="${!i}" aria-controls="track-panel-${i}">${esc(t.title)}</button></h3>
-      <div class="panel" id="track-panel-${i}" role="region" aria-labelledby="track-${i}"><div>${graphic(t.graphic)}<p>${esc(t.text)}</p></div></div></li>`)}
+    <li class="${i ? "" : "open"}"><h3><button type="button" id="track-${i}" aria-expanded="${!i}" aria-controls="track-panel-${i}">${esc(t.title)}</button></h3>
+      <div class="panel" id="track-panel-${i}"><div>${graphic(t.graphic)}<p>${esc(t.text)}</p></div></div></li>`)}
   </ul></div>
 </section>
 
@@ -159,7 +160,7 @@ ${css}</style>
 
 ${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-title" data-tone="coal">
   <div class="voices-head"><h2 id="voices-title">${esc(testimonials.heading)}</h2>
-    <div class="voices-nav"><button data-step="-1" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button data-step="1" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+    <div class="voices-nav"><button type="button" data-step="-1" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-step="1" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
   <div class="quotes" tabindex="0" role="group" aria-label="Member quotes">${each(testimonials.quotes, (q) => `
     <figure><blockquote>${esc(q.text)}</blockquote><figcaption>${esc(q.from)}</figcaption></figure>`)}
   </div>
@@ -169,7 +170,7 @@ ${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-
 <section class="story" id="story" data-tone="light">
   <div class="story-body"><h2 data-watch>${line(story.heading)}</h2>
   <div class="letter">${each(story.paragraphs, (p) => `<p>${esc(p)}</p>`)}<p class="signoff">${esc(story.signoff)}</p></div></div>
-  <div class="directory"><section class="group founders"><h4>Founders</h4><ul style="--count:4">${each(story.founders, person)}</ul></section></div>
+  <div class="directory"><section class="group founders"><h3>Founders</h3><ul style="--count:4">${each(story.founders, person)}</ul></section></div>
 </section>
 
 <section class="apply" id="apply" data-tone="black">
@@ -187,8 +188,8 @@ ${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-
 
 <footer class="site-footer" id="contact" data-tone="black">
   <div class="footer-main">
-    <address><h2>Contact</h2><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(s.phone.replace(/\D/g, ""))}">${esc(s.phone)}</a>` : ""}</address>
-    <a class="footer-brand" href="#top" aria-label="${esc(s.name)}, back to top">${logo()}<strong>${esc(s.name)}</strong><span>${esc(s.school)}</span></a>
+    <div class="footer-contact"><h2>Contact</h2><address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(s.phone.replace(/\D/g, ""))}">${esc(s.phone)}</a>` : ""}</address></div>
+    <a class="footer-brand" href="#top">${logo()}<strong>${esc(s.name)}</strong><span>${esc(s.school)}</span></a>
     <div class="footer-place"><h2>Location</h2><p>${s.address.map(esc).join("<br>")}</p></div>
   </div>
   <div class="footer-bar">

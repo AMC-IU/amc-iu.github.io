@@ -5,7 +5,13 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (n) => Math.min(1, Math.max(0, n));
 const wide = matchMedia("(min-width: 901px) and (min-height: 560px)");
 
-for (const el of $$("[data-metal]")) metalBull(el).catch(() => {});
+// Each bull is only set up when it is about to be seen
+{
+  const near = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { near.unobserve(e.target); metalBull(e.target).catch(() => e.target.classList.add("plain")); }
+  }, { rootMargin: "80%" });
+  for (const el of $$("[data-metal]")) near.observe(el);
+}
 
 // Application status: recalculated for today's date on every visit.
 // Add ?preview-date=2027-01-10 to the address to see another day.
