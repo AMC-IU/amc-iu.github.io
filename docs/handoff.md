@@ -20,7 +20,7 @@ Allow half an hour, with both teams in the room.
 
 - [ ] Read [Editing the site](editing.md) and make one small change, to check you have access.
 - [ ] Add the new board in [`content/team.json`](../content/team.json), and their photos.
-- [ ] Set the cohort name, dates and form link in [`content/application.json`](../content/application.json).
+- [ ] Set the dates, form link and cohort note in [`content/application.json`](../content/application.json).
 - [ ] Add a `?preview-date=` during the application window and check the button opens the right form.
 
 ## Accounts to pass on

@@ -9,7 +9,7 @@ import { esc, renderNotFound, renderPage } from "../src/template.mjs";
 import { rollOver } from "../scripts/new-year.mjs";
 import { applicationStatus, todayInBloomington } from "../src/application-status.mjs";
 
-const app = { cohort: "Cohort X", opens: "2027-01-01", closes: "2027-01-25", formUrl: "https://example.com/form" };
+const app = { cohortNote: "Cohorts later.", opens: "2027-01-01", closes: "2027-01-25", formUrl: "https://example.com/form" };
 
 test("applications switch on the right days", () => {
   const state = (d) => applicationStatus(app, d).state;
@@ -19,6 +19,10 @@ test("applications switch on the right days", () => {
   assert.equal(state("2027-01-26"), "closed");
   assert.equal(applicationStatus(app, "2026-12-31").applyHref, "");
   assert.equal(applicationStatus(app, "2027-01-10").applyHref, app.formUrl);
+  for (const day of ["2026-12-31", "2027-01-10", "2027-01-26"]) {
+    assert.match(applicationStatus(app, day).headline, /^Club applications/);
+    assert.match(applicationStatus(app, day).note, /Cohorts later\.$/);
+  }
 });
 
 test("the day changes at midnight in Bloomington, not in London", () => {

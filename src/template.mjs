@@ -156,7 +156,7 @@ ${logoShape}
 <div class="sheet">
 <section class="results" id="results" data-nav="results" data-tone="light">
   <div class="section-head" data-watch><h2>${line(results.heading)}</h2><p>${esc(results.source)}</p></div>
-  <ul class="numbers">${each(results.items, (r) => `
+  <ul class="numbers" style="--rows:${results.items.length - 1}">${each(results.items, (r) => `
     <li data-watch><b>${rollingNumber(r)}</b><span>${esc(r.label)}</span></li>`)}</ul>
 </section>
 
@@ -191,8 +191,8 @@ ${testimonials.quotes?.length ? `<section class="voices under" aria-labelledby="
 
 <section class="apply" id="apply" data-nav="apply" data-tone="black">
   <div class="apply-bull" aria-hidden="true"><div class="bull" data-metal="images/bull-metal.webp" data-light=".9">${logo()}</div></div>
-  <h2 data-watch>${line(`Apply to ${a.cohort}`)}</h2>
-  <p class="apply-text">${esc(a.text)}</p>
+  <h2 data-watch>${line("Apply to the club")}</h2>
+  <p class="apply-text">${esc([a.text, a.cohortNote].filter(Boolean).join(" "))}</p>
   <div class="window" data-watch style="--t:${st.progress}">
     <div><span>Opens</span><time datetime="${esc(a.opens)}">${longDate(a.opens)}</time></div>
     <div class="window-line"><i></i></div>

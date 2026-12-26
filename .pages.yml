@@ -30,10 +30,10 @@ content:
     type: file
     path: content/application.json
     fields:
-      - { name: cohort, label: Cohort name, type: string, required: true }
       - { name: opens, label: Opens, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: closes, label: Last day to apply, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: formUrl, label: Google Form link, type: string, required: true }
+      - { name: cohortNote, label: Note about cohort applications, type: string, description: "Shows with the club application. Leave blank to hide it" }
       - { name: text, label: Text above the dates, type: text, required: true }
 
   - name: team

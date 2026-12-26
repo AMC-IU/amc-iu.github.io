@@ -1,26 +1,21 @@
 {
-  "heading": "Where Cohort ’25 placed",
-  "source": "Reported through Kelley workshop placements, 2025.",
+  "heading": "Where Cohort ’26 placed",
+  "source": "Reported through Kelley workshop placements, 2026.",
   "items": [
     {
       "kind": "percent",
-      "value": 83,
-      "label": "Overall placement rate"
+      "value": 75,
+      "label": "Equity Research placement rate into the Investment Management Workshop"
     },
     {
       "kind": "percent",
-      "value": 100,
-      "label": "Sales & Trading placement rate"
-    },
-    {
-      "kind": "percent",
-      "value": 67,
-      "label": "Investment Banking placement rate"
+      "value": 78,
+      "label": "Investment Banking placement rate into the Investment Banking Workshop"
     },
     {
       "kind": "count",
-      "value": 11,
-      "label": "Private Wealth placements"
+      "value": 7,
+      "label": "Private Wealth members placed into the Investment Management Workshop"
     }
   ]
 }

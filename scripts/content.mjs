@@ -39,7 +39,7 @@ export async function checkContent(c, root = ROOT) {
   if (!isUrl(c.settings.url) || c.settings.url?.endsWith("/")) bad("settings", `"url" must start with https:// and have no slash at the end.`);
 
   const a = c.application;
-  need("application", a, ["cohort", "opens", "closes", "formUrl", "text"]);
+  need("application", a, ["opens", "closes", "formUrl", "text"]);
   for (const k of ["opens", "closes"]) if (!isDate(a[k])) bad("application", `"${k}" must be a real date written like 2027-01-25. It is "${a[k]}".`);
   if (isDate(a.opens) && isDate(a.closes) && a.opens >= a.closes) bad("application", `the closing date (${a.closes}) must be after the opening date (${a.opens}).`);
   if (!isUrl(a.formUrl)) bad("application", `"formUrl" must be a full link starting with https://.`);
