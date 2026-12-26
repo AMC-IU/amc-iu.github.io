@@ -32,6 +32,7 @@ If a change has a mistake in it, the site keeps showing the last good version. T
 - **Applications open and close by themselves.** The page reads the two dates and shows "open January 1", then the form button, then "closed". The last day counts as open, in Bloomington time. To see another day, add `?preview-date=2027-01-10` to the web address.
 - **LinkedIn links** look like `https://www.linkedin.com/in/their-name/`. Leave the field blank and the name shows without a link.
 - **Board order.** List people alphabetically by last name within each group. Tracks show as a grid of equal blocks; a group with `"wide": true` runs across the full width.
+- **Hosting** is free on GitHub Pages. Its limits, and what it can't do, are in [HANDOFF.md](HANDOFF.md#what-the-free-hosting-allows).
 - **Photos** should be square, about 800 by 800 pixels.
 - **Everything here can be read by anyone.** The repository has to be public, because free GitHub organizations can only publish public ones. Keep phone numbers and other private details of members out of it.
 

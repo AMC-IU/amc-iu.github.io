@@ -31,6 +31,24 @@ The site runs on its free github.io address until this is done.
 4. When GitHub shows the domain as working, tick "Enforce HTTPS". It can take up to a day to become available.
 5. Under the Actions tab, open "Website" and press "Run workflow", so link previews and search engines pick up the new address.
 
+## What the free hosting allows
+
+GitHub Pages costs nothing, and the site is far below its limits (checked December 2026; the current ones are at https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+
+| Limit | GitHub allows | This site |
+| --- | --- | --- |
+| Traffic | About 100 GB a month, as a guideline | About 0.2 MB per first visit, so roughly 500,000 visits |
+| Size | 1 GB | Under 1 MB |
+| Time to publish a change | 10 minutes | A minute or two |
+
+What it can't do:
+
+- **Payments, passwords or card numbers.** GitHub doesn't allow them on Pages. To collect dues, link to a payment service.
+- **Logins or a database.** It only serves finished pages. Applications go through Google Forms for this reason.
+- **A private repository.** On the free plan, making it private takes the site down.
+
+Photos are the only part likely to grow. Keep each one around 800 by 800 pixels.
+
 ## Every year
 
 **Outgoing team**
