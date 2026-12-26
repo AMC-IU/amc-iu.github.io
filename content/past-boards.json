@@ -1,0 +1,177 @@
+{
+  "boards": [
+    {
+      "year": "2025–2026",
+      "groups": [
+        {
+          "title": "Investment Banking",
+          "role": "Co-Heads",
+          "members": [
+            {
+              "name": "Jack Bryan",
+              "linkedin": "https://www.linkedin.com/in/jackabryan/",
+              "detail": "IBW ’28, Lincoln International"
+            },
+            {
+              "name": "Evan Deak",
+              "linkedin": "https://www.linkedin.com/in/evan-deak/",
+              "detail": "IBW ’28, J.P. Morgan"
+            },
+            {
+              "name": "Aiden Puthenveetil",
+              "linkedin": "https://www.linkedin.com/in/aiden-puthenveetil/",
+              "detail": "IBW ’28, Bank of America"
+            }
+          ]
+        },
+        {
+          "title": "Equity & Credit Research",
+          "role": "Co-Heads",
+          "members": [
+            {
+              "name": "Regan Birk",
+              "linkedin": "https://www.linkedin.com/in/regan-birk/",
+              "detail": "IMW ’28, RBC, Credit Research"
+            },
+            {
+              "name": "Maj Globocnik",
+              "linkedin": "https://www.linkedin.com/in/majglobocnik/",
+              "detail": "IMW ’28, Equity Research"
+            },
+            {
+              "name": "Jason Singer",
+              "linkedin": "https://www.linkedin.com/in/jasonsinger5/",
+              "detail": "IMW ’28, Bank of America, Equity Research"
+            }
+          ]
+        },
+        {
+          "title": "Sales & Trading",
+          "role": "Co-Heads",
+          "members": [
+            {
+              "name": "Colin Bruso",
+              "linkedin": "https://www.linkedin.com/in/colin-bruso/",
+              "detail": "IMW ’28, Citi, Sales & Trading"
+            },
+            {
+              "name": "Alexandra Mocanu",
+              "linkedin": "https://www.linkedin.com/in/alexandra-mocanu1/",
+              "detail": "IMW ’28, Barclays, Sales & Trading"
+            },
+            {
+              "name": "Veer Singh",
+              "linkedin": "https://www.linkedin.com/in/veersinghh/",
+              "detail": "IMW ’28, Sales & Trading"
+            }
+          ]
+        },
+        {
+          "title": "Private Wealth Management",
+          "role": "Co-Heads",
+          "members": [
+            {
+              "name": "Nate Canning",
+              "linkedin": "https://www.linkedin.com/in/ncanning34/",
+              "detail": "IMW ’28, Goldman Sachs, PWM"
+            },
+            {
+              "name": "Liam Eisner",
+              "linkedin": "https://www.linkedin.com/in/liameisner/",
+              "detail": "IMW ’28, Oxford Financial Group, PWM"
+            },
+            {
+              "name": "Colin McAuliffe",
+              "linkedin": "https://www.linkedin.com/in/colin-mcauliffe9/",
+              "detail": "IMW ’28, J.P. Morgan Private Bank, PWM"
+            }
+          ]
+        },
+        {
+          "title": "Commercial Real Estate",
+          "role": "Co-Heads",
+          "members": [
+            {
+              "name": "Connor McCarthy",
+              "linkedin": "https://www.linkedin.com/in/conner-mccarthyksb/",
+              "detail": "CREW ’28"
+            },
+            {
+              "name": "Tommy Jauchius",
+              "linkedin": "https://www.linkedin.com/in/tommyjauchius/",
+              "detail": "CREW ’28"
+            },
+            {
+              "name": "Logan Trucksess",
+              "linkedin": "https://www.linkedin.com/in/logantrucksess/",
+              "detail": "Kelley ’28, Merchants Capital"
+            }
+          ]
+        },
+        {
+          "title": "Wealth Management (CFP)",
+          "role": "Co-Heads",
+          "members": [
+            {
+              "name": "Brady Bjerke",
+              "linkedin": "https://www.linkedin.com/in/brady-bjerke/",
+              "detail": "WMW ’28, Wealth Management"
+            },
+            {
+              "name": "Carter Utz",
+              "linkedin": "https://www.linkedin.com/in/carterutz/",
+              "detail": "WMW ’28, Baird, Wealth Management"
+            }
+          ]
+        },
+        {
+          "title": "Recruitment",
+          "role": "Co-Chairs",
+          "members": [
+            {
+              "name": "Noah Day",
+              "linkedin": "https://www.linkedin.com/in/noah-stephen-goddard-day/",
+              "detail": "IMW ’28, PWM"
+            },
+            {
+              "name": "Mike Ryan",
+              "linkedin": "https://www.linkedin.com/in/mikemryan/",
+              "detail": "IMW ’28, J.P. Morgan Private Bank, PWM"
+            }
+          ]
+        },
+        {
+          "title": "Vice Presidents",
+          "role": "Cross-Track",
+          "members": [
+            {
+              "name": "Noah Allese",
+              "linkedin": "https://www.linkedin.com/in/noah-allese-6168a4293/",
+              "detail": "IMW ’28, Wells Fargo, S&T"
+            },
+            {
+              "name": "Reina Trivedi",
+              "linkedin": "https://www.linkedin.com/in/reinatrivedi/",
+              "detail": "IMW ’28, Morgan Stanley, PWM"
+            },
+            {
+              "name": "Andrew Vendt",
+              "linkedin": "https://www.linkedin.com/in/andrewvendt/",
+              "detail": "IMW ’28, Goldman Sachs, PWM"
+            },
+            {
+              "name": "Jake Mattson",
+              "linkedin": "https://www.linkedin.com/in/jake-mattson/",
+              "detail": "IU ’28, Wealth Management (CFP)"
+            },
+            {
+              "name": "Hunter Peterson",
+              "linkedin": "https://www.linkedin.com/in/hunter-peterson1012/",
+              "detail": "IU ’28, RBC, Wealth Management (CFP)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

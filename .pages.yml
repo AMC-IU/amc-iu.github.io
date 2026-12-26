@@ -1,0 +1,167 @@
+# Sets up the edit forms at https://app.pagescms.org
+# Each entry below is one page of the editor and one file in /content.
+media:
+  input: public/images
+  output: /images
+
+settings:
+  content:
+    merge: true
+
+components:
+  person:
+    type: object
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: linkedin, label: LinkedIn link, type: string, description: "Like https://www.linkedin.com/in/their-name/ or leave blank" }
+      - { name: detail, label: "Workshop, firm or title", type: string }
+  group:
+    type: object
+    fields:
+      - { name: title, label: Group, type: string, required: true }
+      - { name: role, label: Role, type: string }
+      - { name: members, label: Members, component: person, list: { collapsible: true } }
+
+content:
+  - name: application
+    label: Application dates and form
+    type: file
+    path: content/application.json
+    fields:
+      - { name: cohort, label: Cohort name, type: string, required: true }
+      - { name: opens, label: Opens, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: closes, label: Last day to apply, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: formUrl, label: Google Form link, type: string, required: true }
+      - { name: text, label: Text above the dates, type: text, required: true }
+
+  - name: team
+    label: Current board
+    type: file
+    path: content/team.json
+    fields:
+      - { name: year, label: School year, type: string, required: true }
+      - name: presidents
+        label: Presidents
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: Role, type: string, required: true }
+          - { name: detail, label: Workshop and firm, type: string }
+          - { name: linkedin, label: LinkedIn link, type: string }
+          - { name: photo, label: Photo, type: image, description: "Square, about 800 by 800 pixels" }
+      - { name: groups, label: Groups, component: group, list: { collapsible: true } }
+
+  - name: past-boards
+    label: Past boards
+    type: file
+    path: content/past-boards.json
+    fields:
+      - name: boards
+        label: "Boards, newest first"
+        type: object
+        list: { collapsible: true }
+        fields:
+          - { name: year, label: School year, type: string, required: true }
+          - { name: groups, label: Groups, component: group, list: { collapsible: true } }
+
+  - name: results
+    label: Placement results
+    type: file
+    path: content/results.json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: source, label: Where the numbers come from, type: string, required: true }
+      - name: items
+        label: Numbers
+        type: object
+        list: true
+        fields:
+          - { name: kind, label: Type, type: select, required: true, options: { values: [{ value: percent, label: Percentage }, { value: count, label: Number of people }] } }
+          - { name: value, label: Value, type: number, required: true }
+          - { name: label, label: Label, type: string, required: true }
+
+  - name: program
+    label: Program
+    type: file
+    path: content/program.json
+    fields:
+      - { name: pillarsHeading, label: First heading, type: string, required: true }
+      - name: pillars
+        label: Three columns
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+      - { name: heading, label: Program heading, type: string, required: true }
+      - name: phases
+        label: "Phases, in order"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: when, label: When, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+
+  - name: tracks
+    label: Tracks
+    type: file
+    path: content/tracks.json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - name: tracks
+        label: Tracks
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: graphic, label: Drawing, type: select, required: true, options: { values: [merger, forecast, candles, allocation, skyline, growth] } }
+          - { name: text, label: Text, type: text, required: true }
+
+  - name: testimonials
+    label: Member quotes
+    type: file
+    path: content/testimonials.json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - name: quotes
+        label: Quotes
+        type: object
+        list: true
+        fields:
+          - { name: text, label: Quote, type: text, required: true }
+          - { name: from, label: From, type: string, required: true }
+
+  - name: story
+    label: Story and founders
+    type: file
+    path: content/story.json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: paragraphs, label: Paragraphs, type: text, list: true }
+      - { name: signoff, label: Signed, type: string }
+      - name: founders
+        label: Founders
+        type: object
+        list: { collapsible: true }
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: Role, type: string }
+          - { name: detail, label: Workshop and firm, type: string }
+          - { name: linkedin, label: LinkedIn link, type: string }
+
+  - name: settings
+    label: Contact details and introduction
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: name, label: Club name, type: string, required: true }
+      - { name: shortName, label: Short name, type: string, required: true }
+      - { name: school, label: University, type: string, required: true }
+      - { name: url, label: Website address, type: string, required: true }
+      - { name: email, label: Email, type: string, required: true }
+      - { name: phone, label: Phone, type: string }
+      - { name: address, label: Address lines, type: string, list: true }
+      - { name: intro, label: Introduction, type: text, required: true }
+      - { name: searchDescription, label: Description for Google, type: text, required: true }

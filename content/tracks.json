@@ -1,0 +1,35 @@
+{
+  "heading": "Six tracks",
+  "tracks": [
+    {
+      "title": "Investment Banking",
+      "graphic": "merger",
+      "text": "Where strategic deals and financial innovation shape the future of industries."
+    },
+    {
+      "title": "Equity & Credit Research",
+      "graphic": "forecast",
+      "text": "Uncover market opportunities through deep analysis of the trends shaping the investment landscape."
+    },
+    {
+      "title": "Sales & Trading",
+      "graphic": "candles",
+      "text": "The fast-paced world of market making, risk management, and dynamic deal execution."
+    },
+    {
+      "title": "Private Wealth Management",
+      "graphic": "allocation",
+      "text": "Tailoring investment strategies to preserve and grow the wealth of high-net-worth individuals."
+    },
+    {
+      "title": "Commercial Real Estate",
+      "graphic": "skyline",
+      "text": "Where real assets, market insight, and strategic capital decisions shape the built environment."
+    },
+    {
+      "title": "Wealth Management",
+      "graphic": "growth",
+      "text": "Personalized planning and long-term strategy that helps clients build and protect their financial futures."
+    }
+  ]
+}

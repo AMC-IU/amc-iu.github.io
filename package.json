@@ -1,0 +1,14 @@
+{
+  "name": "amc-website",
+  "private": true,
+  "type": "module",
+  "description": "Website of the Asset Management Club at Indiana University",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "new-year": "node scripts/new-year.mjs",
+    "test": "node --test"
+  }
+}

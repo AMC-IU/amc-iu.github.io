@@ -1,0 +1,189 @@
+{
+  "year": "2026–2027",
+  "presidents": [
+    {
+      "name": "Patrick Zimmer",
+      "role": "President",
+      "detail": "IMW ’27, Goldman Sachs, PWM",
+      "linkedin": "",
+      "photo": "/images/team/patrick-zimmer.jpg"
+    },
+    {
+      "name": "Caden Corby",
+      "role": "Co-President",
+      "detail": "IMW ’28, Blackstone, PWM",
+      "linkedin": "",
+      "photo": "/images/team/caden-corby.jpg"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Investment Banking",
+      "role": "Co-Heads",
+      "members": [
+        {
+          "name": "Nick Trimble",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Walker Bruce",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Vihaan Tandon",
+          "linkedin": "",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "title": "Equity & Credit Research",
+      "role": "Co-Heads",
+      "members": [
+        {
+          "name": "Jack Perry",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Elena Lin",
+          "linkedin": "",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "title": "Sales & Trading",
+      "role": "Co-Heads",
+      "members": [
+        {
+          "name": "Ayse Kulekci",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Drennan Devaraj",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Shaalin Shah",
+          "linkedin": "",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "title": "Private Wealth Management",
+      "role": "Co-Heads",
+      "members": [
+        {
+          "name": "Lachlan Guthrie",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Talia Zuckerman",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Jacob Yokoi",
+          "linkedin": "",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "title": "Commercial Real Estate",
+      "role": "Co-Heads",
+      "members": [
+        {
+          "name": "Trey Edwards",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "To be announced",
+          "linkedin": "",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "title": "Wealth Management",
+      "role": "Co-Heads",
+      "members": [
+        {
+          "name": "Jack Becker",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Nelson Vickar",
+          "linkedin": "",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "title": "Recruitment",
+      "role": "Co-Heads",
+      "members": [
+        {
+          "name": "Ian Hsu",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Jack Klein",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Mason Garbo",
+          "linkedin": "",
+          "detail": ""
+        },
+        {
+          "name": "Jack Nisivaco",
+          "linkedin": "",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "title": "Directors",
+      "role": "",
+      "members": [
+        {
+          "name": "Isaac Grogg",
+          "linkedin": "",
+          "detail": "Director of Market Research"
+        },
+        {
+          "name": "Xavier Jashnani",
+          "linkedin": "",
+          "detail": "Director of Career Development"
+        },
+        {
+          "name": "Natalia Terranova",
+          "linkedin": "",
+          "detail": "Director of Operations"
+        },
+        {
+          "name": "Atharva Tiwari",
+          "linkedin": "",
+          "detail": "Director of Technology"
+        },
+        {
+          "name": "Karan Bhargava",
+          "linkedin": "",
+          "detail": "Director of Technology"
+        }
+      ]
+    }
+  ]
+}

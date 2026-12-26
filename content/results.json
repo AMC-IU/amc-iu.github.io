@@ -1,0 +1,26 @@
+{
+  "heading": "Where Cohort ’25 placed",
+  "source": "Reported through Kelley workshop placements, 2025.",
+  "items": [
+    {
+      "kind": "percent",
+      "value": 83,
+      "label": "Overall placement rate"
+    },
+    {
+      "kind": "percent",
+      "value": 100,
+      "label": "Sales & Trading placement rate"
+    },
+    {
+      "kind": "percent",
+      "value": 67,
+      "label": "Investment Banking placement rate"
+    },
+    {
+      "kind": "count",
+      "value": 11,
+      "label": "Private Wealth placements"
+    }
+  ]
+}

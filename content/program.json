@@ -1,0 +1,40 @@
+{
+  "pillarsHeading": "A pipeline of well-prepared, market-literate students",
+  "pillars": [
+    {
+      "title": "Professional development",
+      "text": "LinkedIn, résumés, cover letters, behavioral interviews, and foundational market knowledge. The table stakes of a high-finance career, built deliberately."
+    },
+    {
+      "title": "Technical training",
+      "text": "Rotations through six tracks introduce the core functions, analytical tools, and day-to-day responsibilities of each, through real exercises."
+    },
+    {
+      "title": "Mentorship and community",
+      "text": "Individual feedback within your cohort, and guest speakers from the Kelley Investment Banking, Investment Management, and Wealth Management Workshops."
+    }
+  ],
+  "heading": "A structured, semester-long experience",
+  "phases": [
+    {
+      "title": "Professional development",
+      "when": "Weeks 1–4",
+      "text": "Several weeks on LinkedIn, résumés, cover letters, behavioral interviewing, and market knowledge. This is the base layer every member builds on."
+    },
+    {
+      "title": "Track rotations",
+      "when": "Weeks 5–10",
+      "text": "Members rotate through all six tracks, with hands-on exposure to the analytical tools and day-to-day work of each."
+    },
+    {
+      "title": "Selective interviews",
+      "when": "Weeks 11–12",
+      "text": "A formal interview process modeled on the recruiting cycle members will actually face. Members earn placement into the cohort that best fits their interests and strengths."
+    },
+    {
+      "title": "Cohort placement",
+      "when": "Ongoing",
+      "text": "Continued mentorship, technical training, and recruiting support throughout the workshop and internship process."
+    }
+  ]
+}
