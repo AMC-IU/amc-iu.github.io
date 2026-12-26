@@ -18,6 +18,37 @@
   ],
   "groups": [
     {
+      "title": "Directors",
+      "role": "",
+      "members": [
+        {
+          "name": "Isaac Grogg",
+          "linkedin": "",
+          "detail": "Director of Market Research"
+        },
+        {
+          "name": "Xavier Jashnani",
+          "linkedin": "",
+          "detail": "Director of Career Development"
+        },
+        {
+          "name": "Natalia Terranova",
+          "linkedin": "",
+          "detail": "Director of Operations"
+        },
+        {
+          "name": "Atharva Tiwari",
+          "linkedin": "",
+          "detail": "Director of Technology"
+        },
+        {
+          "name": "Karan Bhargava",
+          "linkedin": "",
+          "detail": "Director of Technology"
+        }
+      ]
+    },
+    {
       "title": "Investment Banking",
       "role": "Co-Heads",
       "members": [
@@ -151,37 +182,6 @@
           "name": "Jack Nisivaco",
           "linkedin": "",
           "detail": ""
-        }
-      ]
-    },
-    {
-      "title": "Directors",
-      "role": "",
-      "members": [
-        {
-          "name": "Isaac Grogg",
-          "linkedin": "",
-          "detail": "Director of Market Research"
-        },
-        {
-          "name": "Xavier Jashnani",
-          "linkedin": "",
-          "detail": "Director of Career Development"
-        },
-        {
-          "name": "Natalia Terranova",
-          "linkedin": "",
-          "detail": "Director of Operations"
-        },
-        {
-          "name": "Atharva Tiwari",
-          "linkedin": "",
-          "detail": "Director of Technology"
-        },
-        {
-          "name": "Karan Bhargava",
-          "linkedin": "",
-          "detail": "Director of Technology"
         }
       ]
     }
