@@ -196,6 +196,7 @@ h1 .word { display: block; }
 .blocks ul { display: grid; align-content: start; gap: 12px; }
 .blocks li:has(> span) + li { margin-top: 6px; }
 .person-link, .person-name { text-decoration: none; background: linear-gradient(var(--red) 0 0) no-repeat right 100% / 100% 1px; padding-bottom: 2px; transition: background-size .5s var(--ease); }
+.founders :is(.person-link, .person-name) { background-size: 0 1px; }
 .past { border-top: 1px solid #d5d5d5; interpolate-size: allow-keywords; }
 .past:last-child { border-bottom: 1px solid #d5d5d5; }
 .past summary { display: flex; justify-content: space-between; align-items: center; min-height: 84px; font-weight: 540; cursor: pointer; list-style: none; }
@@ -322,6 +323,7 @@ h1 .word { display: block; }
   .site-footer address a:hover, .footer-bar a:hover { background-size: 100% 1px; background-position: left 100%; }
   .phone:hover { color: var(--black); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
   .person-link:hover { background-size: 0 1px; }
+  .founders .person-link:hover { background-size: 100% 1px; }
   .voices-nav button:not(:disabled):hover { background: var(--white); color: var(--black); }
   .presidents li:hover img { transform: scale(1.03); }
 }

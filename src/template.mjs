@@ -13,7 +13,7 @@ const rel = (p) => esc(p.replace(/^\//, ""));
 const external = `target="_blank" rel="noopener"`;
 const hasMembers = (g) => g.members?.length > 0;
 
-// Everyone's name has the same red line under it, with or without a LinkedIn link
+// Board names all have the same red line under them, with or without a LinkedIn link
 const personName = (p) => p.linkedin
   ? `<a class="person-link" href="${esc(p.linkedin)}" ${external}>${esc(p.name)}<span class="sr"> on LinkedIn</span></a>`
   : p.name === "To be announced" ? esc(p.name) : `<span class="person-name">${esc(p.name)}</span>`;
