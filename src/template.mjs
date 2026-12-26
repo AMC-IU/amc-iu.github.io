@@ -1,5 +1,5 @@
 // Turns the content files into the page. The words themselves live in /content.
-import { logo } from "./logo.mjs";
+import { logo, logoShape } from "./logo.mjs";
 import { graphic, marketLine } from "./graphics.mjs";
 import { applicationStatus, longDate } from "./application-status.mjs";
 
@@ -52,9 +52,9 @@ function rollingNumber(item) {
 export function renderPage(c, { today, css, js }) {
   const { settings: s, application: a, results, program, tracks, team, testimonials, story } = c;
   const st = applicationStatus(a, today);
-  const link = (key, cls) => {
+  const link = (key) => {
     const href = st[key === "hero" ? "href" : "applyHref"], text = st[key === "hero" ? "button" : "applyButton"];
-    return `<a class="button ${cls}" data-app-link="${key}" href="${esc(href || "#apply")}"${/^https/.test(href) ? " " + external : ""}${text ? "" : " hidden"}>${esc(text)}</a>`;
+    return `<a class="button" data-app-link="${key}" href="${esc(href || "#apply")}"${/^https/.test(href) ? " " + external : ""}${text ? "" : " hidden"}>${esc(text)}</a>`;
   };
   const past = c["past-boards"].boards;
   const org = {
@@ -92,14 +92,15 @@ ${css}</style>
 <script type="application/ld+json">${JSON.stringify(org).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
+${logoShape}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" data-on="black">
   <a class="brand" href="#top" aria-label="${esc(s.name)}, back to top">${logo()}<span>${esc(s.name)}</span></a>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i></button>
   <nav id="site-nav" aria-label="Main">
-    ${each(nav, ([t, id]) => `<a href="#${id}">${t}</a>`)}
-    <a class="nav-apply" href="#apply">Apply</a>
+    ${each(nav, ([t, id], i) => `<a href="#${id}" style="--i:${i}">${t}</a>`)}
+    <a class="nav-apply" href="#apply" style="--i:${nav.length}">Apply</a>
   </nav>
 </header>
 
@@ -107,7 +108,7 @@ ${css}</style>
 <div class="opening" id="top">
 <section class="hero" data-tone="black">
   <div class="hero-stage">
-    <div class="bull" data-metal="images/bull-metal.webp">${logo({ title: `${s.name} logo: a bull charging up a rising chart` })}</div>
+    <div class="bull" data-metal="images/bull-metal.webp">${logo(`${esc(s.name)} logo: a bull charging up a rising chart`)}</div>
     <div class="hero-text">
       <h1>${each(s.name.split(" "), (w, i) => `<span class="word"><span style="--i:${i}">${esc(w)}</span></span> `)}</h1>
       <p>${esc(s.intro)}</p>
@@ -115,7 +116,7 @@ ${css}</style>
     <div class="status" data-application='${esc(JSON.stringify(a))}' aria-label="Application status" role="group">
       <p class="status-headline" data-app="headline">${esc(st.headline)}</p>
       <p data-app="note">${esc(st.note)}</p>
-      ${link("hero", "")}
+      ${link("hero")}
     </div>
   </div>
 </section>
@@ -197,13 +198,13 @@ ${testimonials.quotes?.length ? `<section class="voices under" aria-labelledby="
     <div class="window-line"><i></i></div>
     <div><span>Closes</span><time datetime="${esc(a.closes)}">${longDate(a.closes)}</time></div>
   </div>
-  <div class="apply-action"><p data-app="applyNote"${st.applyNote ? "" : " hidden"}>${esc(st.applyNote)}</p>${link("apply", "")}</div>
+  <div class="apply-action"><p data-app="applyNote"${st.applyNote ? "" : " hidden"}>${esc(st.applyNote)}</p>${link("apply")}</div>
 </section>
 </main>
 
 <footer class="site-footer" id="contact" data-tone="black">
   <div class="footer-main">
-    <div class="footer-contact"><h2>Contact</h2><address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(dial(s.phone))}">${esc(s.phone)}</a>` : ""}</address></div>
+    <div><h2>Contact</h2><address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(dial(s.phone))}">${esc(s.phone)}</a>` : ""}</address></div>
     <a class="footer-brand" href="#top">${logo()}<strong>${esc(s.name)}</strong><span>${esc(s.school)}</span></a>
     <div class="footer-place"><h2>Location</h2><p>${s.address.map(esc).join("<br>")}</p></div>
   </div>
@@ -223,5 +224,5 @@ ${js}</script>
 // Shown at any mistyped address, so its links start from the top of the site
 export const renderNotFound = (c, css, root = new URL(c.settings.url + "/").pathname) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Page not found</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="${root}favicon.svg"><style>
-${css.replaceAll("url(fonts/", `url(${root}fonts/`)}</style></head><body><main class="not-found">${logo()}<h1>This page doesn’t exist</h1><p>The link may be old or mistyped.</p><a class="button" href="${root}">Go to the ${esc(c.settings.shortName)} home page</a></main></body></html>
+${css.replaceAll("url(fonts/", `url(${root}fonts/`)}</style></head><body>${logoShape}<main class="not-found">${logo()}<h1>This page doesn’t exist</h1><p>The link may be old or mistyped.</p><a class="button" href="${root}">Go to the ${esc(c.settings.shortName)} home page</a></main></body></html>
 `;

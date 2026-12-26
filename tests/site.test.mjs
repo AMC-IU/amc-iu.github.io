@@ -78,7 +78,6 @@ test("the built page is complete", async () => {
 });
 
 test("text from the content files cannot inject code", async () => {
-  const { renderPage } = await import("../src/template.mjs");
   const c = structuredClone(await loadContent());
   c.team.groups[0].members[0].name = `<img src=x onerror="alert(1)">`;
   c.application.text = `'><script>alert(1)</script>`;

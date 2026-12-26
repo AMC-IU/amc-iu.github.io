@@ -1,4 +1,4 @@
-// The AMC logo, split into parts so the page can animate it.
+// The AMC logo.
 // Traced from the club's logo file. Change this only if the logo itself changes.
 
 const BULL =
@@ -15,15 +15,13 @@ const BARS = [
   "M416 420V327L453 298H455V420Z"
 ];
 
-export function logo({ animated = false, title = "" } = {}) {
-  const label = title ? `role="img" aria-label="${title}"` : `aria-hidden="true"`;
-  const bars = BARS.map((d, i) => `<path class="logo-bar" style="--i:${i}" d="${d}"/>`).join("");
-  const mask = animated
-    ? `<mask id="arrow-draw" maskUnits="userSpaceOnUse" x="60" y="215" width="450" height="215"><path class="logo-draw" pathLength="1" d="M70 418 248 326 330 377 505 222" fill="none" stroke="#fff" stroke-width="66"/></mask>`
-    : "";
-  return `<svg class="logo${animated ? " logo-animated" : ""}" viewBox="20 18 534 413" ${label}>${mask}<g class="logo-chart"><path d="${BASELINE}"/>${bars}<path${animated ? ' mask="url(#arrow-draw)"' : ""} d="${ARROW}"/></g><path class="logo-bull" d="${BULL}"/></svg>`;
-}
+const CHART = [BASELINE, ...BARS, ARROW].map((d) => `<path d="${d}"/>`).join("");
 
-export function favicon() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 -48 550 550"><path fill="#932835" d="${BULL}"/><path d="${BASELINE}"/>${BARS.map((d) => `<path d="${d}"/>`).join("")}<path d="${ARROW}"/></svg>`;
-}
+// The drawing goes into each page once. Every logo on the page then points to it.
+export const logoShape = `<svg hidden><g id="logo">${CHART}<path d="${BULL}"/></g></svg>`;
+
+export const logo = (title) =>
+  `<svg class="logo" viewBox="20 18 534 413" ${title ? `role="img" aria-label="${title}"` : `aria-hidden="true"`}><use href="#logo"/></svg>`;
+
+export const favicon = () =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 -48 550 550"><path fill="#932835" d="${BULL}"/>${CHART}</svg>`;

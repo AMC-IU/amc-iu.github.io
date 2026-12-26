@@ -28,7 +28,7 @@ export const graphics = {
 };
 
 export const graphic = (name) =>
-  `<svg class="glyph" viewBox="0 0 240 96" aria-hidden="true">${graphics[name] ?? graphics.growth}<path class="ground" d="M0 92.5H240"/></svg>`;
+  `<svg class="glyph" viewBox="0 0 240 96" aria-hidden="true">${graphics[name] ?? graphics.growth}<path d="M0 92.5H240"/></svg>`;
 
 // The market line behind "How it works". Always the same shape, climbing overall.
 export function marketLine(points = 150) {
