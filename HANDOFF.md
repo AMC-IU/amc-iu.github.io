@@ -38,7 +38,7 @@ GitHub Pages costs nothing, and the site is far below its limits (checked Decemb
 | Limit | GitHub allows | This site |
 | --- | --- | --- |
 | Traffic | About 100 GB a month, as a guideline | About 0.2 MB per first visit, so roughly 500,000 visits |
-| Size | 1 GB | Under 1 MB |
+| Size | 1 GB | About 1 MB |
 | Time to publish a change | 10 minutes | A minute or two |
 
 What it can't do:
