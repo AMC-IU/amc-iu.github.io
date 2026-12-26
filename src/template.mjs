@@ -17,7 +17,9 @@ const personName = (p) => p.linkedin
   ? `<a class="person-link" href="${esc(p.linkedin)}" ${external}>${esc(p.name)}<span class="sr"> on LinkedIn</span></a>`
   : esc(p.name);
 
-const person = (p, i = 0) => `<li style="--i:${i}"><strong>${personName(p)}</strong>${[p.role, p.detail].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join("")}</li>`;
+const dial = (n) => n.replace(/[^\d+]/g, "").replace(/^(?=\d{10}$)/, "+1");
+const phone = (p) => p.phone ? `<a class="phone" href="tel:${esc(dial(p.phone))}">${esc(p.phone)}</a>` : "";
+const person = (p, i = 0) => `<li style="--i:${i}"><strong>${personName(p)}</strong>${[p.role, p.detail].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join("")}${phone(p)}</li>`;
 const group = (g, i = 0) => `
   <section class="group${g.wide ? " wide" : ""}" style="--g:${i}"${g.wide ? " data-watch" : ""}>
     <h3>${esc(g.title)}${g.role ? `<span>${esc(g.role)}</span>` : ""}</h3>
@@ -200,7 +202,7 @@ ${testimonials.quotes?.length ? `<section class="voices under" aria-labelledby="
 
 <footer class="site-footer" id="contact" data-tone="black">
   <div class="footer-main">
-    <div class="footer-contact"><h2>Contact</h2><address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(s.phone.replace(/[^\d+]/g, "").replace(/^(?=\d{10}$)/, "+1"))}">${esc(s.phone)}</a>` : ""}</address></div>
+    <div class="footer-contact"><h2>Contact</h2><address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(dial(s.phone))}">${esc(s.phone)}</a>` : ""}</address></div>
     <a class="footer-brand" href="#top">${logo()}<strong>${esc(s.name)}</strong><span>${esc(s.school)}</span></a>
     <div class="footer-place"><h2>Location</h2><p>${s.address.map(esc).join("<br>")}</p></div>
   </div>

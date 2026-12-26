@@ -14,6 +14,7 @@ components:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: linkedin, label: LinkedIn link, type: string, description: "Like https://www.linkedin.com/in/their-name/ or leave blank" }
+      - { name: phone, label: Phone, type: string, description: "Optional. Anyone on the internet can see it, so only with the person's permission" }
       - { name: detail, label: "Workshop, firm or title", type: string }
   group:
     type: object

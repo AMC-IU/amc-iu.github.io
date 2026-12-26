@@ -66,6 +66,7 @@ export async function checkContent(c, root = ROOT) {
     if (!p.name?.trim()) return bad(file, "someone on the list has no name.");
     if (p.linkedin && !/^https:\/\/(www\.)?linkedin\.com\/in\/[^\s/]+\/?$/.test(p.linkedin))
       bad(file, `${p.name}'s LinkedIn link should look like https://www.linkedin.com/in/their-name/ or be left blank.`);
+    if (p.phone && p.phone.replace(/\D/g, "").length < 10) bad(file, `${p.name}'s phone number is missing digits. Write it like (812) 555-0100, or leave it blank.`);
     if (!p.linkedin && current && p.name !== "To be announced") noLink.push(p.name);
   };
   need("team", c.team, ["year", "presidents", "groups"]);

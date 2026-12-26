@@ -10,9 +10,10 @@ export function rollOver(team, past, year) {
   if (!m || Number(m[2]) !== Number(m[1]) + 1) throw new Error("Give the new school year, for example: npm run new-year -- 2027-2028");
   const label = `${m[1]}–${m[2]}`;
   if (label === team.year || past.boards.some((b) => b.year === label)) throw new Error(`${label} is already on the site.`);
+  // Phone numbers are left behind: people who have moved on shouldn't keep getting calls
   const keep = ({ name, linkedin, detail }) => ({ name, linkedin, detail });
   const groups = team.groups
-    .map((g) => ({ ...g, members: (g.members ?? []).filter((p) => p.name !== "To be announced") }))
+    .map((g) => ({ ...g, members: (g.members ?? []).filter((p) => p.name !== "To be announced").map(keep) }))
     .filter((g) => g.members.length);
   const presidents = team.presidents.filter((p) => p.name !== "To be announced").map((p) => ({ ...keep(p), detail: [p.role, p.detail].filter(Boolean).join(", ") }));
   return {

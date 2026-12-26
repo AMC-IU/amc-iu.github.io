@@ -10,16 +10,20 @@ permissions:
 
 jobs:
   test:
+    name: Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm test
-      - run: npm run build
+      - name: Run the tests
+        run: npm test
+      - name: Check that the site builds
+        run: npm run build
 
   publish:
+    name: Put it live
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -37,13 +41,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - id: pages
+      - name: Find the site's address
+        id: pages
         uses: actions/configure-pages@v6
-      - run: npm run build
+      - name: Build the site
+        run: npm run build
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
-      - uses: actions/upload-pages-artifact@v5
+      - name: Hand the finished site to GitHub Pages
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-      - id: live
+      - name: Publish
+        id: live
         uses: actions/deploy-pages@v5

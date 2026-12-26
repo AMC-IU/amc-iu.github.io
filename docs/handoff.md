@@ -1,15 +1,49 @@
-# Handing the website to the next team
+# Handing over the website
 
 Allow half an hour, with both teams in the room.
 
-## First-time setup (once)
+- [Every year](#every-year): the checklist for both teams
+- [Accounts to pass on](#accounts-to-pass-on): who holds what
+- [Setting up](#setting-up-once): done once
+- [Connecting the club's domain](#connecting-assetmanagementclubiucom-once): done once
+- [What the free hosting allows](#what-the-free-hosting-allows)
+
+## Every year
+
+**Outgoing team**
+
+- [ ] Move the current board into past boards. On a computer set up as in [How the code works](code.md#run-it-on-your-computer), run `npm run new-year -- 2027-2028` with the right years and save the change to GitHub. It leaves the groups empty for the new team.
+- [ ] Update the placement numbers and the line saying where they came from.
+- [ ] Add the new leads as owners in each account below. Check they can sign in before removing yourselves.
+
+**Incoming team**
+
+- [ ] Read [Editing the site](editing.md) and make one small change, to check you have access.
+- [ ] Add the new board in [`content/team.json`](../content/team.json), and their photos.
+- [ ] Set the cohort name, dates and form link in [`content/application.json`](../content/application.json).
+- [ ] Add a `?preview-date=` during the application window and check the button opens the right form.
+
+## Accounts to pass on
+
+Fill in who holds each one. Do not write passwords here.
+
+| Account | What it is for | Held by |
+| --- | --- | --- |
+| GitHub organization, AMC-IU | The website's files, and running the site | |
+| Domain registrar | Owns assetmanagementclubiu.com and renews it each year | |
+| Outlook, assetmanagementclubiu@outlook.com | Club email and account recovery | |
+| Google Form | Applications and responses | |
+
+If the domain isn't renewed, the site goes offline and someone else can buy the name. Put the renewal date in the club calendar.
+
+## Setting up (once)
 
 The code lives in the club's GitHub organization: https://github.com/AMC-IU/amc-iu.github.io. The repository's name sets the site's free address, https://amc-iu.github.io, so don't rename it. Keep at least two owners in it, so the club is never locked out when someone graduates.
 
 GitHub also runs the website, through GitHub Pages, so there is no separate hosting account to pass on.
 
 1. In the repository, open Settings, then Pages, and set Source to "GitHub Actions". Every change saved to `main` is then tested and put live by itself.
-2. Keep the repository public, or the free site stops working. Never put passwords or members' personal phone numbers in it.
+2. Keep the repository public, or the free site stops working. Never put passwords in it, or members' private details without their permission.
 3. Sign in at https://app.pagescms.org with GitHub and give it access to this repository.
 
 ## Connecting assetmanagementclubiu.com (once)
@@ -48,30 +82,3 @@ What it can't do:
 - **A private repository.** On the free plan, making it private takes the site down.
 
 Photos are the only part likely to grow. Keep each one around 800 by 800 pixels.
-
-## Every year
-
-**Outgoing team**
-
-- [ ] Run `npm run new-year -- 2027-2028` with the right years. It moves the current board into past boards and leaves the groups empty.
-- [ ] Update the placement numbers and the line saying where they came from.
-- [ ] Add the new leads as owners in each account below. Check they can sign in before removing yourselves.
-
-**Incoming team**
-
-- [ ] Add the new board in `content/team.json`, and their photos.
-- [ ] Set the cohort name, dates and form link in `content/application.json`.
-- [ ] Add a `?preview-date=` during the application window and check the button opens the right form.
-
-## Accounts to pass on
-
-Fill in who holds each one. Do not write passwords here.
-
-| Account | What it is for | Held by |
-| --- | --- | --- |
-| GitHub organization, AMC-IU | The website's files, and running the site | |
-| Domain registrar | Owns assetmanagementclubiu.com and renews it each year | |
-| Outlook, assetmanagementclubiu@outlook.com | Club email and account recovery | |
-| Google Form | Applications and responses | |
-
-If the domain isn't renewed, the site goes offline and someone else can buy the name. Put the renewal date in the club calendar.

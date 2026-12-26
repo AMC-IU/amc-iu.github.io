@@ -133,3 +133,12 @@ test("an iPhone photo in the wrong format is explained", async () => {
   c.team.presidents[0].photo = "/images/team/me.HEIC";
   assert.match((await checkContent(c)).errors.join(), /JPG, PNG or WebP/);
 });
+
+test("a board member's phone number shows as a link, and is dropped from past boards", async () => {
+  const c = await loadContent();
+  c.team.groups[1].members[0].phone = "(812) 555-0100";
+  assert.match(renderPage(c, { today: "2027-01-10", css: "", js: "" }), /href="tel:\+18125550100">\(812\) 555-0100</);
+  assert.ok(!JSON.stringify(rollOver(c.team, c["past-boards"], "2030-2031").past).includes("555-0100"));
+  c.team.groups[1].members[0].phone = "555-01";
+  assert.match((await checkContent(c)).errors.join(), /missing digits/);
+});
