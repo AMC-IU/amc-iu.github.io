@@ -69,7 +69,8 @@ addEventListener("beforeprint", () => {
   const stage = $(".hero-stage"), words = $(".fill-words");
   const program = $(".program"), view = $(".program-view"), run = $(".program-run"), market = $(".market"), dot = $(".market-head");
   const phases = $$(".phase"), line = market.dataset.line.split(" ").map(Number), count = phases.length;
-  const tones = $$("[data-tone]");
+  const tones = $$("[data-tone]"), dusk = $(".dusk");
+  for (const done of ["animationend", "transitionend"]) dusk.addEventListener(done, () => dusk.remove());
   let queued = false, last = scrollY, tone = "", sideways = false, current = null, then = 0;
 
   // The sideways run is only used when every word of it fits on the screen.
@@ -113,6 +114,9 @@ addEventListener("beforeprint", () => {
 
     // Opening: the bull recedes while the next sheet slides over it
     if (y < vh * 1.2 && !calm) stage.style.setProperty("--out", clamp(y / vh).toFixed(3));
+
+    // The low light belongs to the opening screen only, so it lifts as soon as you scroll
+    if (dusk.isConnected) dusk.style.opacity = clamp(1 - y / (vh * 0.2)).toFixed(3);
 
     // The statement fills in word by word
     const w = words.getBoundingClientRect();

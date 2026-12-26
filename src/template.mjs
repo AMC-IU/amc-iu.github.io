@@ -93,6 +93,7 @@ ${css}</style>
     <a class="nav-apply" href="#apply">Apply</a>
   </nav>
 </header>
+<div class="dusk" aria-hidden="true"></div>
 
 <main id="main">
 <div class="opening" id="top">

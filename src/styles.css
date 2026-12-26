@@ -328,6 +328,7 @@ h1 .word { display: block; }
 @keyframes rise { from { transform: scaleY(0); } }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes ring { from { stroke-dasharray: 0 1; } }
+@keyframes lift { to { opacity: 0; } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes word { from { transform: translateY(112%); } }
 .rise { transform-box: fill-box; transform-origin: bottom; }
@@ -335,9 +336,15 @@ h1 .word { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .site-header.away { transform: translateY(-100%); }
   h1 .word > span { animation: word 1.3s var(--ease) calc(.25s + var(--i) * 110ms) backwards; }
-  /* The room waits in low light, then comes up with the bull */
-  .hero-stage::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 2.4s ease-out; }
-  .js .hero-stage:not(.lit)::before { opacity: .6; }
+  /* The opening screen waits in low light. The ring that leaves the bull (metal-bull.js)
+     moves the edge of this one layer outward, so it lights the names and logo as it passes.
+     Multiplying only ever tints what is already bright, so black stays black.
+     If the bull hasn't arrived after seven seconds, the light simply comes up by itself. */
+  .js .dusk { --r: -80px; --band: 220px; position: fixed; z-index: 25; inset: 0; pointer-events: none; contain: strict; mix-blend-mode: multiply; animation: lift .9s 7s forwards;
+    background: radial-gradient(circle at var(--x, 70%) var(--y, 40%), #fff calc(var(--r) - var(--band)), #ff2e45 calc(var(--r) - var(--band) * .42), #fff calc(var(--r) - var(--band) * .06), #fff var(--r), #858585 calc(var(--r) + 70px)); }
+  .js .dusk.held { animation: none; }
+  .js .dusk.gone { transition: opacity .6s; opacity: 0 !important; }
+  .menu-open .dusk { opacity: 0 !important; }
   .bull canvas { animation: appear .9s; }
   .hero-text p, .status { animation: appear 1.2s 1s backwards; }
 
@@ -433,4 +440,4 @@ h1 .word { display: block; }
   .window-line { grid-row: 2; grid-column: 1 / -1; margin: 0; }
   .apply-action .button { width: 100%; justify-content: center; }
 }
-@media print { .site-header, .voices-nav { display: none; } }
+@media print { .site-header, .dusk, .voices-nav { display: none; } }

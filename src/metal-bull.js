@@ -11,7 +11,8 @@ const loadBull = (url) => bullPicture ??= fetch(url).then((r) => {
 }).then((blob) => createImageBitmap(blob));
 
 async function metalBull(box) {
-  const plain = () => { box.classList.remove("ready"); box.classList.add("plain"); box.closest(".hero-stage")?.classList.add("lit"); };
+  const dusk = box.closest(".hero") && $(".dusk");
+  const plain = () => { box.classList.remove("ready"); box.classList.add("plain"); dusk?.classList.add("gone"); };
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return plain();
@@ -66,7 +67,7 @@ async function metalBull(box) {
     // a white-hot front with red close behind.
     float shown = mix(1., 1.-smoothstep(wave*1.5-.12, wave*1.5+.03, gone), dark);
     float trail = exp(-(front+1.7)*(front+1.7)*.45) * (1.-smoothstep(.2,1.,wave)) * step(.0001,wave) * dark;
-    c *= mix(1., .15+.85*shown, dark);
+    c *= mix(1., .24+.76*shown, dark);
     c += ring*(.25+.75*edge)*mix(vec3(1.,.22,.28)*1.5, vec3(1.,.93,.92)*2.3, dark);
     c += trail*(.30+.70*edge)*vec3(1.,.10,.17)*1.5;
     c = c/(1.+c*.16);
@@ -113,6 +114,17 @@ async function metalBull(box) {
     const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
     if (r.width && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   };
+  // The same ring, carried on across the page: it matches the bull's speed while it crosses
+  // the metal, then gathers pace to reach the farthest corner just as the arrival ends.
+  const light = () => {
+    if (!dusk?.isConnected) return;
+    const r = canvas.getBoundingClientRect(), x = r.left + r.width * origin.x, y = r.top + (r.height / 1.24) * origin.y;
+    const band = r.width * 0.34, corner = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const extra = Math.max(0, corner + band - r.width * 1.5), late = Math.max(0, wave - 0.42) / 0.58;
+    dusk.style.setProperty("--x", x.toFixed(1) + "px"); dusk.style.setProperty("--y", y.toFixed(1) + "px");
+    dusk.style.setProperty("--band", band.toFixed(1) + "px");
+    dusk.style.setProperty("--r", (wave * 1.5 * r.width + extra * late * late - 80 * (1 - Math.min(1, wave * 8))).toFixed(1) + "px");
+  };
   const draw = (now) => {
     frame = 0;
     if (!start && (live() || calm)) start = now;
@@ -141,12 +153,12 @@ async function metalBull(box) {
     // The arrival counts drawn frames, not the clock, so a stutter can never skip part of it.
     if (arriving) {
       if (gap > 250 || !loaded || scrollY > innerHeight * 0.4) { if (!wave) rested = 0; } else rested += beat;
-      if (rested > ARRIVAL_WAIT) { wave = Math.min(1, (rested - ARRIVAL_WAIT) / ARRIVAL_TIME); box.closest(".hero-stage").classList.add("lit"); }
+      if (rested > ARRIVAL_WAIT) { wave = Math.min(1, (rested - ARRIVAL_WAIT) / ARRIVAL_TIME); light(); }
     } else wave = waveAt ? Math.min(1, (now - waveAt) / 1500) : 0;
     gl.uniform1f(uDark, arriving ? 1 : 0);
     gl.uniform1f(uWave, wave);
     gl.uniform2f(uOrigin, origin.x, origin.y);
-    if (wave === 1) { arriving = false; waveAt = wave = 0; }
+    if (wave === 1) { arriving = false; waveAt = wave = 0; dusk?.remove(); }
     gl.uniform2f(uAim, aim.x + scroll * 0.9 + (calm ? 0 : Math.sin(t * 0.45) * 0.16), aim.y + scroll * 0.3);
     gl.uniform1f(uSweep, calm ? 0.3 : 1.6 - ((t * 0.55) % 5.5));
     gl.uniform1f(uLit, strength * (calm || opening ? 1 : 1 - Math.pow(1 - Math.min(1, t / 1.8), 3)));
@@ -168,7 +180,8 @@ async function metalBull(box) {
     if (!live() || calm || (arriving && wave < 0.6) || e.target.closest("a, button")) return;
     const r = canvas.getBoundingClientRect();
     if (e.clientY < r.top - 80 || e.clientY > r.bottom + 80) return;
-    point(e); spot.x = origin.x = spot.tx; spot.y = origin.y = spot.ty; waveAt = performance.now(); arriving = false;
+    point(e); spot.x = origin.x = spot.tx; spot.y = origin.y = spot.ty; waveAt = performance.now();
+    if (arriving) { arriving = false; dusk?.classList.add("gone"); }
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { spot.tnear = 0; aim.tx = aim.ty = 0; });
   addEventListener("pointermove", (e) => {
@@ -179,4 +192,5 @@ async function metalBull(box) {
   }, { passive: true });
   canvas.addEventListener("webglcontextlost", () => { visible = false; canvas.remove(); plain(); });
   box.classList.add("ready");
+  dusk?.classList.add("held"); // the bull is here, so the safety timer can stand down
 }
