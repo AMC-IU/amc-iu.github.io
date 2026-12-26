@@ -4,11 +4,12 @@ Allow half an hour, with both teams in the room.
 
 ## First-time setup (once)
 
-1. Create a GitHub organization for the club, using the club email, so the site never belongs to one student.
-2. Create a repository in it and upload everything in this folder, including the files whose names start with a dot.
-3. In the Vercel account that runs the current site, import the repository as a new project. `vercel.json` already holds the build settings. The old site stays up while you check the new one. If a free Vercel plan refuses a private organization repository, make the repository public. Nothing in it is secret.
-4. Check the link Vercel gives you. Then move assetmanagementclubiu.com from the old project to the new one, and keep the old project for a week or two in case you need to go back.
-5. Sign in at https://app.pagescms.org with GitHub and give it access to this repository.
+The code lives in the club's GitHub organization: https://github.com/AMC-IU/AMC-Website. Keep at least two owners in it, so the club is never locked out when someone graduates.
+
+1. In the club's Vercel account, import `AMC-IU/AMC-Website` as a new project. `vercel.json` already holds the build settings. The old site stays up while you check the new one.
+2. Keep the repository public. Vercel's free plan doesn't deploy private repositories owned by an organization. Never put passwords or personal phone numbers in it.
+3. Check the link Vercel gives you. Then move assetmanagementclubiu.com from the old project to the new one, and keep the old project for a week or two in case you need to go back.
+4. Sign in at https://app.pagescms.org with GitHub and give it access to this repository.
 
 ## Every year
 
@@ -30,7 +31,7 @@ Fill in who holds each one. Do not write passwords here.
 
 | Account | What it is for | Held by |
 | --- | --- | --- |
-| GitHub organization | The website's files | |
+| GitHub organization, AMC-IU | The website's files | |
 | Vercel | Runs the website | |
 | Domain registrar | Owns assetmanagementclubiu.com and renews it each year | |
 | Outlook, assetmanagementclubiu@outlook.com | Club email and account recovery | |
