@@ -13,8 +13,10 @@ export async function build({ out = path.join(ROOT, "dist"), today = todayInBloo
   if (!(await report(content))) throw new Error("The content needs fixing. See the list above.");
 
   const read = (f) => readFile(path.join(ROOT, "src", f), "utf8");
-  const css = await read("styles.css");
-  const js = (await read("application-status.mjs")).replace(/^export /gm, "") + (await read("metal-bull.js")) + (await read("main.js"));
+  // Comments stay in the source files; visitors don't need to download them
+  const css = (await read("styles.css")).replace(/\/\*[\s\S]*?\*\/\n?/g, "");
+  const code = (await read("application-status.mjs")).replace(/^export /gm, "") + (await read("metal-bull.js")) + (await read("main.js"));
+  const js = code.replace(/^\s*\/\/.*\n/gm, "");
 
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });

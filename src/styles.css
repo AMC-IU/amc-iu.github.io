@@ -16,7 +16,8 @@
 }
 @font-face {
   font-family: "Mona Sans"; src: url(fonts/mona-sans.woff2) format("woff2");
-  font-weight: 200 900; font-stretch: 75% 125%; font-display: swap;
+  /* This file is trimmed to what the design uses: weights 400 to 560, widths 100 to 106% */
+  font-weight: 400 560; font-stretch: 100% 106%; font-display: swap;
 }
 
 /* Basics */
@@ -64,9 +65,9 @@ nav a[data-current]:not(.nav-apply) { background-size: 100% 1px; background-posi
 
 /* Opening screen */
 .hero { position: sticky; top: min(0px, calc(100svh - 620px)); height: 100svh; min-height: 620px; background: var(--black); color: var(--white); }
-.hero-stage { --out: 0; position: relative; height: 100%; padding: var(--header) var(--gutter) 40px; display: grid; grid-template: 1fr auto / 1fr auto; align-items: end; gap: 0 48px; overflow: clip;
-  background: radial-gradient(ellipse 62% 70% at 70% 42%, #363636, #141414 58%, #000 100%); opacity: calc(1 - var(--out) * .75); }
-.bull { position: absolute; right: clamp(-40px, 1vw, 60px); top: calc(var(--header) * .8); width: min(54vw, max(380px, (100svh - 300px) * 1.29), 1160px); transform: translate3d(0, calc(var(--out) * 60px), 0) scale(calc(1 + var(--out) * .1)); }
+.hero-stage { position: relative; height: 100%; padding: var(--header) var(--gutter) 40px; display: grid; grid-template: 1fr auto / 1fr auto; align-items: end; gap: 0 48px; overflow: clip;
+  background: radial-gradient(ellipse 62% 70% at 70% 42%, #363636, #141414 58%, #000 100%); }
+.bull { position: absolute; right: clamp(-40px, 1vw, 60px); top: calc(var(--header) * .8); width: min(54vw, max(380px, (100svh - 300px) * 1.29), 1160px); }
 .bull .logo { width: 100%; color: #8b8b8b; transition: opacity .3s; }
 .bull canvas { position: absolute; inset: 0 auto auto 0; width: 100%; aspect-ratio: 1092 / 1054; }
 /* The plain logo stands in only where the metal one can't run */
@@ -238,7 +239,7 @@ h1 .word { display: block; }
 /* Apply */
 .apply { padding: var(--space) var(--gutter); color: var(--white); background: radial-gradient(ellipse 80% 90% at 80% 100%, #333, #0000 70%), var(--black); }
 .apply-bull { position: absolute; right: clamp(-30px, 1vw, 40px); top: 0; bottom: 0; width: 47vw; display: flex; align-items: center; pointer-events: none; }
-.apply .bull { position: relative; right: auto; top: auto; width: 100%; transform: none; }
+.apply .bull { position: relative; right: auto; top: auto; width: 100%; }
 .apply h2 { max-width: 5.4em; font-size: clamp(50px, 8.6vw, 168px); letter-spacing: -.035em; line-height: .96; }
 .apply-text { max-width: min(32em, 44vw); margin-top: 36px; color: var(--silver); font-size: clamp(18px, 1.4vw, 21px); }
 .window { max-width: 45vw; display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: clamp(20px, 3vw, 48px); margin: clamp(64px, 8vw, 128px) 0 48px; }
@@ -339,7 +340,7 @@ h1 .word { display: block; }
   .hero-stage::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 1.4s ease-out; }
   .js .hero-stage:not(.lit)::before { opacity: .6; }
   .bull canvas { animation: appear .5s; }
-  .hero-text p, .status { animation: appear .8s .45s backwards; }
+  .hero-text p, .status { animation: appear .6s .1s backwards; }
 
   .js [data-watch] .word > span, .js [data-watch].word > span { transition: transform 1.2s var(--ease) calc(var(--i) * 80ms); }
   .js [data-watch]:not(.in) .word > span { transform: translateY(112%); }
@@ -352,7 +353,7 @@ h1 .word { display: block; }
   .pillars dl > div { transition: opacity 1s calc(var(--i) * 120ms); }
   .js .pillars dl > div:not(.in) { opacity: 0; }
 
-  .js .stack > .under { position: sticky; top: min(0px, calc(100svh - var(--h, 100svh))); opacity: calc(1 - var(--cover, 0) * .65); }
+  .js .stack > .under { position: sticky; top: min(0px, calc(100svh - var(--h, 100svh))); }
 
   /* The board sets itself: each rule draws out from the centre, then the names appear in order */
   .directory > *::before { transition: transform 1.2s var(--ease); }

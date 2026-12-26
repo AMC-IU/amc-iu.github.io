@@ -71,4 +71,4 @@ Sections inside a `.stack` work like the opening: the first (`.under`) holds sti
 
 The metal bull reads its shape from `public/images/bull-metal.webp`. If the logo ever changes, delete `data-metal="images/bull-metal.webp"` in `src/template.mjs` and the plain logo shows instead.
 
-The font is Mona Sans, free under the licence in `public/fonts/OFL.txt`.
+The font is Mona Sans, trimmed to weights 400 to 560 and widths 100 to 106% to load faster. For a bolder weight, replace the file with the full one. It is free under the licence in `public/fonts/OFL.txt`.

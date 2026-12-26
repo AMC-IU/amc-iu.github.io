@@ -66,7 +66,7 @@ addEventListener("beforeprint", () => {
 // Everything tied to scrolling runs from this one loop, and it stops when nothing moves
 {
   const root = document.documentElement, header = $(".site-header");
-  const stage = $(".hero-stage"), words = $(".fill-words");
+  const stage = $(".hero-stage"), bull = $(".bull", stage), lit = $(".market-lit"), words = $(".fill-words");
   const program = $(".program"), view = $(".program-view"), run = $(".program-run"), market = $(".market"), dot = $(".market-head");
   const phases = $$(".phase"), line = market.dataset.line.split(" ").map(Number), count = phases.length;
   const tones = $$("[data-tone]"), links = $$("#site-nav a");
@@ -81,7 +81,7 @@ addEventListener("beforeprint", () => {
     const start = a.parentElement.getBoundingClientRect().top + scrollY;
     scrollTo({ top: Math.max(start, start + spot.top - a.getBoundingClientRect().top - innerHeight * 0.5), behavior: "instant" });
   });
-  let queued = false, last = scrollY, tone = "", here = "", sideways = false, current = null, then = 0;
+  let queued = false, last = scrollY, tone = "", here = "", out = 0, sideways = false, current = null, then = 0;
 
   // The sideways run is only used when every word of it fits on the screen.
   // Otherwise (short windows, large text, phones) the phases stack and scroll normally.
@@ -127,11 +127,18 @@ addEventListener("beforeprint", () => {
     if (Math.abs(y - last) > 6) { header.classList.toggle("away", y > last && y > vh * 0.5); last = y; }
 
     // Opening: the bull recedes while the next sheet slides over it
-    if (y < vh * 1.2 && !calm) stage.style.setProperty("--out", clamp(y / vh).toFixed(3));
+    if (!calm && (y < vh * 1.2 || out < 1)) {
+      const next = clamp(y / vh);
+      if (next !== out) {
+        out = next;
+        stage.style.opacity = (1 - out * 0.75).toFixed(3);
+        bull.style.transform = `translate3d(0,${(out * 60).toFixed(1)}px,0) scale(${(1 + out * 0.1).toFixed(4)})`;
+      }
+    }
 
     if (!calm) for (const [a, b] of stacks) {
       const top = b.getBoundingClientRect().top;
-      if (top > -vh && top < vh * 1.2) a.style.setProperty("--cover", clamp((vh - top) / vh).toFixed(3));
+      if (top > -vh && top < vh * 1.2) a.style.opacity = (1 - clamp((vh - top) / vh) * 0.65).toFixed(3);
     }
 
     // The statement fills in word by word
@@ -149,13 +156,13 @@ addEventListener("beforeprint", () => {
         if (Math.abs(goal.shift - current.shift) < 0.3 && Math.abs(goal.p - current.p) < 0.0002) Object.assign(current, { shift: goal.shift, p: goal.p });
         else queue();
         const { shift, p } = current, at = p * (line.length - 1), i = Math.min(line.length - 2, Math.floor(at));
-        program.style.setProperty("--p", p.toFixed(4));
+        lit.style.setProperty("--p", p.toFixed(4));
         run.style.transform = `translate3d(${-shift}px,0,0)`;
         dot.style.transform = `translate3d(${p * market.offsetWidth}px,${((line[i] + (line[i + 1] - line[i]) * (at - i)) / 100) * market.offsetHeight}px,0)`;
         phases.forEach((el, n) => el.classList.toggle("reached", n <= goal.active));
       } else {
         const r = run.getBoundingClientRect(), p = calm ? 1 : clamp((vh * 0.7 - r.top) / r.height);
-        program.style.setProperty("--p", p.toFixed(4));
+        run.style.setProperty("--p", p.toFixed(4)); lit.style.setProperty("--p", p.toFixed(4));
         phases.forEach((el) => el.classList.toggle("reached", calm || el.getBoundingClientRect().top < vh * 0.82));
       }
     }

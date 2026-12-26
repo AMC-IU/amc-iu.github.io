@@ -86,6 +86,9 @@ async function metalBull(box) {
     gl.shaderSource(s, source); gl.compileShader(s); gl.attachShader(program, s);
   }
   gl.linkProgram(program);
+  // Let the graphics driver compile in the background, so scrolling never waits for it
+  const compiling = gl.getExtension("KHR_parallel_shader_compile");
+  if (compiling) while (!gl.isContextLost() && !gl.getProgramParameter(program, compiling.COMPLETION_STATUS_KHR)) await new Promise(requestAnimationFrame);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return plain();
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());

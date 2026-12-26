@@ -76,7 +76,7 @@ export function renderPage(c, { today, css, js }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/bull-metal.webp" as="fetch" type="image/webp" crossorigin>
+<link rel="preload" href="images/bull-metal.webp" as="fetch" type="image/webp" crossorigin fetchpriority="low">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 ${css}</style>
