@@ -48,10 +48,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .button::before, .nav-apply::before { content: ""; position: absolute; z-index: -1; left: -10%; top: 100%; width: 120%; aspect-ratio: 1; border-radius: 50%; background: var(--white); transition: transform .7s var(--ease); }
 
 /* Header */
-.site-header { --bar: #000; --ink: #fff; position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: var(--header); padding: 0 var(--gutter); color: var(--ink); transition: transform .6s var(--ease), color .4s, background .4s; }
+.site-header { --bar: #000; --ink: #fff; position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: var(--header); padding: 0 var(--gutter); color: var(--ink); background: var(--bar); transition: transform .6s var(--ease), color .4s, background .4s; }
 .site-header[data-on="light"] { --bar: #fff; --ink: #000; }
 .site-header[data-on="coal"] { --bar: var(--coal); }
-.site-header { background: var(--bar); }
 .site-header[data-on="black"] { background: linear-gradient(#000, #0000); }
 .brand { display: flex; align-items: center; gap: 14px; font-weight: 540; line-height: 1.2; text-decoration: none; }
 .brand .logo { width: 44px; }
@@ -218,9 +217,8 @@ h1 .word { display: block; }
 .quotes { position: relative; display: flex; gap: clamp(32px, 8vw, 140px); margin-top: clamp(48px, 5vw, 80px); padding: 0 var(--gutter); scroll-padding-left: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .quotes:focus-visible { outline-offset: -4px; }
 .quotes::-webkit-scrollbar { display: none; }
-.quotes figure { flex: 0 0 min(100%, 1120px); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.quotes figure { flex: 0 0 min(100%, 1120px); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; transition: opacity .7s; }
 .quotes blockquote { font-size: clamp(23px, 2.9vw, 50px); font-weight: 440; line-height: 1.2; letter-spacing: -.028em; text-wrap: pretty; }
-.quotes figure { transition: opacity .7s; }
 .js .quotes figure:not(.near) { opacity: .28; }
 .quotes.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .quotes figcaption { color: var(--silver); }
@@ -337,9 +335,10 @@ h1 .word { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .site-header.away { transform: translateY(-100%); }
   h1 .word > span { animation: word 1.3s var(--ease) calc(.25s + var(--i) * 110ms) backwards; }
-  /* The room lights up with the bull */
-  .hero-stage::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; animation: room 2.2s ease-out; }
-  @keyframes room { 0%, 18% { opacity: 1; } 100% { opacity: 0; } }
+  /* The room waits in low light, then comes up with the bull */
+  .hero-stage::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity 2.4s ease-out; }
+  .js .hero-stage:not(.lit)::before { opacity: .6; }
+  .bull canvas { animation: appear .9s; }
   .hero-text p, .status { animation: appear 1.2s 1s backwards; }
 
   .js [data-watch] .word > span, .js [data-watch].word > span { transition: transform 1.2s var(--ease) calc(var(--i) * 80ms); }
@@ -379,7 +378,6 @@ h1 .word { display: block; }
   .wide ul[style$=":4"] li, .founders li { flex-basis: calc((100% - var(--gap)) / 2); }
 }
 @media (max-width: 900px), (max-height: 559px) {
-
   .tracks li { border-top: 1px solid var(--graphite); }
   .tracks li:last-child { border-bottom: 1px solid var(--graphite); }
   .tracks h3 button { padding: 20px 0; color: var(--white); }

@@ -85,7 +85,7 @@ ${css}</style>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header" data-on="black">
   <a class="brand" href="#top" aria-label="${esc(s.name)}, back to top">${logo()}<span>${esc(s.name)}</span></a>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i><i></i></button>
   <nav id="site-nav" aria-label="Main">
@@ -193,7 +193,7 @@ ${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-
     <div class="footer-place"><h2>Location</h2><p>${s.address.map(esc).join("<br>")}</p></div>
   </div>
   <div class="footer-bar">
-    <p>© ${today.slice(0, 4)} ${esc(s.name)}</p>
+    <p>© <span data-year>${today.slice(0, 4)}</span> ${esc(s.name)}</p>
     <ul>${each([...nav, ["Apply", "apply"]], ([label, id]) => `<li><a href="#${id}">${label}</a></li>`)}</ul>
     <a href="#top">Back to top</a>
   </div>

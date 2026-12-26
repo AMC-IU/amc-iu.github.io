@@ -1,6 +1,9 @@
 // The metal bull. The picture bull-metal.webp stores the logo's sculpted surface
 // (which way each point faces), and this lights it live on the graphics card.
 // If anything here isn't supported, the plain logo underneath stays visible.
+const ARRIVAL_WAIT = 2000; // milliseconds of calm after everything has loaded
+const ARRIVAL_TIME = 3400; // how long the light takes to run out and settle
+
 let bullPicture;
 const loadBull = (url) => bullPicture ??= fetch(url).then((r) => {
   if (!r.ok) throw new Error("bull-metal.webp is missing");
@@ -8,7 +11,7 @@ const loadBull = (url) => bullPicture ??= fetch(url).then((r) => {
 }).then((blob) => createImageBitmap(blob));
 
 async function metalBull(box) {
-  const plain = () => { box.classList.remove("ready"); box.classList.add("plain"); };
+  const plain = () => { box.classList.remove("ready"); box.classList.add("plain"); box.closest(".hero-stage")?.classList.add("lit"); };
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return plain();
@@ -63,7 +66,7 @@ async function metalBull(box) {
     // a white-hot front with red close behind.
     float shown = mix(1., 1.-smoothstep(wave*1.5-.12, wave*1.5+.03, gone), dark);
     float trail = exp(-(front+1.7)*(front+1.7)*.45) * (1.-smoothstep(.2,1.,wave)) * step(.0001,wave) * dark;
-    c *= mix(1., .035+.965*shown, dark);
+    c *= mix(1., .15+.85*shown, dark);
     c += ring*(.25+.75*edge)*mix(vec3(1.,.22,.28)*1.5, vec3(1.,.93,.92)*2.3, dark);
     c += trail*(.30+.70*edge)*vec3(1.,.10,.17)*1.5;
     c = c/(1.+c*.16);
@@ -97,11 +100,13 @@ async function metalBull(box) {
   const uAim = at("aim"), uSweep = at("sweep"), uLit = at("lit"), uSpot = at("spot"), uNear = at("near"), uWave = at("wave"), uOrigin = at("origin"), uDark = at("dark");
   const strength = Number(box.dataset.light) || 1, opening = !!box.closest(".hero");
 
-  const middle = { x: 0.52, y: 0.44 }, origin = { ...middle };
+  const origin = { x: 0.52, y: 0.44 }; // the middle of the bull
   const aim = { x: 0, y: 0, tx: 0, ty: 0 }, spot = { x: 0.5, y: 0.4, tx: 0.5, ty: 0.4, near: 0, tnear: 0 };
-  let visible = false, frame = 0, start = 0, waveAt = 0, arriving = opening && !calm, quality = 1, last = 0, spent = 0, counted = 0, before = 0, settled = false;
+  let visible = false, frame = 0, start = 0, waveAt = 0, wave = 0, rested = 0, loaded = false, arriving = opening && !calm, quality = 1, last = 0, spent = 0, counted = 0, before = 0, settled = false;
   // The opening bull stays pinned under the next sheet, so stop drawing once it is covered
   const live = () => visible && !(opening && scrollY > innerHeight * 1.02);
+  // The arrival waits for the page, its fonts and its pictures, then for a quiet moment
+  Promise.all([document.fonts?.ready, document.readyState === "complete" || new Promise((r) => addEventListener("load", r, { once: true }))]).then(() => { loaded = true; });
   const size = () => {
     // Small screens draw a little larger than needed, which keeps thin edges smooth
     const scale = quality * Math.max(Math.min(devicePixelRatio || 1, 1.75), Math.min(2.5, 900 / (canvas.clientWidth || 900))), r = canvas.getBoundingClientRect();
@@ -113,8 +118,9 @@ async function metalBull(box) {
     if (!start && (live() || calm)) start = now;
     // If a device can't keep up, draw fewer pixels rather than drop frames
     const gap = now - last; last = now;
+    const beat = Math.min(gap, 50), toward = (k) => 1 - Math.pow(1 - k, beat / 16.7); // same speed on 60 and 120 Hz screens
     // If fewer pixels don't help (some phones cap the frame rate to save power), go back to full detail.
-    if (!settled && gap < 200 && now - start > 1500) {
+    if (!settled && loaded && gap < 200 && now - start > 1500) {
       spent += gap;
       if (++counted === 60) {
         const average = spent / 60;
@@ -124,19 +130,23 @@ async function metalBull(box) {
         counted = spent = 0;
       }
     }
-    const t = start ? (now - start) / 1000 : 0, r = canvas.getBoundingClientRect();
-    const scroll = opening ? Math.min(1, scrollY / innerHeight) : (innerHeight * 0.5 - (r.top + r.height / 2)) / innerHeight;
-    aim.x += (aim.tx - aim.x) * 0.06; aim.y += (aim.ty - aim.y) * 0.06;
-    for (const k of ["x", "y"]) spot[k] += (spot["t" + k] - spot[k]) * 0.11;
-    spot.near += (spot.tnear - spot.near) * 0.07;
+    const t = start ? (now - start) / 1000 : 0;
+    let scroll = Math.min(1, scrollY / innerHeight);
+    if (!opening) { const r = canvas.getBoundingClientRect(); scroll = (innerHeight * 0.5 - (r.top + r.height / 2)) / innerHeight; }
+    aim.x += (aim.tx - aim.x) * toward(0.06); aim.y += (aim.ty - aim.y) * toward(0.06);
+    for (const k of ["x", "y"]) spot[k] += (spot["t" + k] - spot[k]) * toward(0.11);
+    spot.near += (spot.tnear - spot.near) * toward(0.07);
     gl.uniform2f(uSpot, spot.x, spot.y); gl.uniform1f(uNear, spot.near);
     // Arrival: one ring of light from the middle of the bull. Clicks send one from the pointer.
-    if (arriving && !waveAt && t > 0.25) waveAt = now;
-    const wave = waveAt ? Math.min(1, (now - waveAt) / (arriving ? 2300 : 1500)) : 0;
+    // The arrival counts drawn frames, not the clock, so a stutter can never skip part of it.
+    if (arriving) {
+      if (gap > 250 || !loaded || scrollY > innerHeight * 0.4) { if (!wave) rested = 0; } else rested += beat;
+      if (rested > ARRIVAL_WAIT) { wave = Math.min(1, (rested - ARRIVAL_WAIT) / ARRIVAL_TIME); box.closest(".hero-stage").classList.add("lit"); }
+    } else wave = waveAt ? Math.min(1, (now - waveAt) / 1500) : 0;
     gl.uniform1f(uDark, arriving ? 1 : 0);
     gl.uniform1f(uWave, wave);
     gl.uniform2f(uOrigin, origin.x, origin.y);
-    if (wave === 1) { arriving = false; waveAt = 0; }
+    if (wave === 1) { arriving = false; waveAt = wave = 0; }
     gl.uniform2f(uAim, aim.x + scroll * 0.9 + (calm ? 0 : Math.sin(t * 0.45) * 0.16), aim.y + scroll * 0.3);
     gl.uniform1f(uSweep, calm ? 0.3 : 1.6 - ((t * 0.55) % 5.5));
     gl.uniform1f(uLit, strength * (calm || opening ? 1 : 1 - Math.pow(1 - Math.min(1, t / 1.8), 3)));
@@ -155,10 +165,10 @@ async function metalBull(box) {
     spot.tnear = 1;
   };
   addEventListener("pointerdown", (e) => {
-    if (!live() || calm || arriving || e.target.closest("a, button")) return;
+    if (!live() || calm || (arriving && wave < 0.6) || e.target.closest("a, button")) return;
     const r = canvas.getBoundingClientRect();
     if (e.clientY < r.top - 80 || e.clientY > r.bottom + 80) return;
-    point(e); spot.x = origin.x = spot.tx; spot.y = origin.y = spot.ty; waveAt = performance.now();
+    point(e); spot.x = origin.x = spot.tx; spot.y = origin.y = spot.ty; waveAt = performance.now(); arriving = false;
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { spot.tnear = 0; aim.tx = aim.ty = 0; });
   addEventListener("pointermove", (e) => {

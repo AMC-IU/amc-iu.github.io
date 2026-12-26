@@ -65,7 +65,7 @@ tests/       automatic tests
 
 The build uses only Node.js itself, with no packages to update, so it should still work years from now. If you add a field to a content file, add it to `.pages.yml` too; a test will remind you.
 
-The program section scrolls sideways only when all of it fits on the screen, which `main.js` measures. If phase text gets longer, or the window is short, it switches to a normal stacked list by itself. On arrival, a ring of light runs out from the middle of the opening bull and switches it on; its speed is the `2300` (milliseconds) in `metal-bull.js`. The bulls stop drawing when they are off screen or covered, and use fewer pixels on slow devices.
+The program section scrolls sideways only when all of it fits on the screen, which `main.js` measures. If phase text gets longer, or the window is short, it switches to a normal stacked list by itself. On arrival, a ring of light runs out from the middle of the opening bull and switches it on; it waits until the page has fully loaded, and `ARRIVAL_WAIT` and `ARRIVAL_TIME` at the top of `metal-bull.js` set the pause and the speed. The bulls stop drawing when they are off screen or covered, and use fewer pixels on slow devices.
 
 The metal bull reads its shape from `public/images/bull-metal.webp`. If the logo ever changes, delete `data-metal="images/bull-metal.webp"` in `src/template.mjs` and the plain logo shows instead.
 

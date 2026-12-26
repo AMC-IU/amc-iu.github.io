@@ -36,10 +36,20 @@ const wide = matchMedia("(min-width: 901px) and (min-height: 560px)");
   $(".window").style.setProperty("--t", st.progress);
 }
 
+// The year in the footer stays right without a rebuild
+$("[data-year]").textContent = todayInBloomington().slice(0, 4);
+
+// Printing shows everything, including what has not been scrolled to yet
+addEventListener("beforeprint", () => {
+  for (const el of $$("[data-watch]")) el.classList.add("in");
+  for (const el of $$(".phase")) el.classList.add("reached");
+});
+
 // Phone menu
 {
   const button = $(".menu-button"), root = document.documentElement;
-  const set = (open) => { button.setAttribute("aria-expanded", open); root.classList.toggle("menu-open", open); };
+  const set = (open) => { button.setAttribute("aria-expanded", open); root.classList.toggle("menu-open", open); $("main").inert = $(".site-footer").inert = open; };
+  matchMedia("(min-width: 821px)").addEventListener("change", (e) => e.matches && set(false));
   button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));
   $("#site-nav").addEventListener("click", (e) => e.target.closest("a") && set(false));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("menu-open")) { set(false); button.focus(); } });
@@ -60,13 +70,14 @@ const wide = matchMedia("(min-width: 901px) and (min-height: 560px)");
   const program = $(".program"), view = $(".program-view"), run = $(".program-run"), market = $(".market"), dot = $(".market-head");
   const phases = $$(".phase"), line = market.dataset.line.split(" ").map(Number), count = phases.length;
   const tones = $$("[data-tone]");
-  let queued = false, last = scrollY, tone = "", sideways = false, current = null;
+  let queued = false, last = scrollY, tone = "", sideways = false, current = null, then = 0;
 
   // The sideways run is only used when every word of it fits on the screen.
   // Otherwise (short windows, large text, phones) the phases stack and scroll normally.
   const arrange = () => {
-    root.classList.add("sideways");
-    sideways = !calm && innerWidth > 900 && view.scrollHeight <= innerHeight + 1
+    const roomy = !calm && innerWidth > 900;
+    if (roomy) root.classList.add("sideways");
+    sideways = roomy && view.scrollHeight <= innerHeight + 1
       && phases.every((p) => p.getBoundingClientRect().bottom - view.getBoundingClientRect().top <= innerHeight - 20);
     root.classList.toggle("sideways", sideways);
     current = null;
@@ -90,8 +101,9 @@ const wide = matchMedia("(min-width: 901px) and (min-height: 560px)");
     };
   };
 
-  const update = () => {
+  const update = (now = performance.now()) => {
     queued = false;
+    const beat = Math.min(now - then, 50); then = now;
     const vh = innerHeight, y = scrollY;
 
     // Header: takes the colour of the section beneath it, leaves on the way down
@@ -112,7 +124,8 @@ const wide = matchMedia("(min-width: 901px) and (min-height: 560px)");
         const goal = steps(clamp(-box.top / (box.height - vh)));
         // Follow the scroll with a little weight, so a mouse wheel feels as smooth as a trackpad
         current ??= { shift: goal.shift, p: goal.p };
-        current.shift += (goal.shift - current.shift) * 0.16; current.p += (goal.p - current.p) * 0.16;
+        const k = 1 - Math.pow(0.84, Math.max(beat, 4) / 16.7);
+        current.shift += (goal.shift - current.shift) * k; current.p += (goal.p - current.p) * k;
         if (Math.abs(goal.shift - current.shift) < 0.3 && Math.abs(goal.p - current.p) < 0.0002) Object.assign(current, { shift: goal.shift, p: goal.p });
         else queue();
         const { shift, p } = current, at = p * (line.length - 1), i = Math.min(line.length - 2, Math.floor(at));
@@ -130,7 +143,8 @@ const wide = matchMedia("(min-width: 901px) and (min-height: 560px)");
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener("scroll", queue, { passive: true });
   let size = "";
-  const refit = () => { const now = innerWidth + "x" + innerHeight; if (now !== size) { size = now; arrange(); } queue(); };
+  // On phones the height changes whenever the address bar hides, so only the width counts there
+  const refit = () => { const now = innerWidth > 900 ? innerWidth + "x" + innerHeight : innerWidth + ""; if (now !== size) { size = now; arrange(); } queue(); };
   addEventListener("resize", refit);
   document.fonts?.ready.then(() => { size = ""; refit(); });
   // Keyboard users: bring the header back when something in it gets focus
@@ -217,11 +231,11 @@ if (!calm && matchMedia("(hover: hover)").matches) {
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); }
     });
     // Drag with a mouse, the way it already works by touch
-    let grab = null;
+    let grab = null, release = 0;
     strip.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) grab = { x: e.clientX, left: strip.scrollLeft, id: e.pointerId, moved: false }; });
     strip.addEventListener("pointermove", (e) => {
       if (!grab) return;
-      if (!grab.moved && Math.abs(e.clientX - grab.x) > 6) { grab.moved = true; strip.setPointerCapture(grab.id); strip.classList.add("dragging"); }
+      if (!grab.moved && Math.abs(e.clientX - grab.x) > 6) { grab.moved = true; clearTimeout(release); getSelection()?.removeAllRanges(); strip.setPointerCapture(grab.id); strip.classList.add("dragging"); }
       if (grab.moved) strip.scrollLeft = grab.left - (e.clientX - grab.x);
     });
     const drop = (e) => {
@@ -231,7 +245,7 @@ if (!calm && matchMedia("(hover: hover)").matches) {
       const [a, b] = strip.children, width = b ? b.offsetLeft - a.offsetLeft : strip.clientWidth, at = strip.scrollLeft / width;
       const to = e.clientX < x - 40 ? Math.ceil(at) : e.clientX > x + 40 ? Math.floor(at) : Math.round(at);
       strip.scrollTo({ left: to * width, behavior: calm ? "auto" : "smooth" });
-      setTimeout(() => strip.classList.remove("dragging"), 500);
+      release = setTimeout(() => strip.classList.remove("dragging"), 500);
     };
     strip.addEventListener("pointerup", drop); strip.addEventListener("pointercancel", drop);
     strip.addEventListener("scroll", sync, { passive: true });
