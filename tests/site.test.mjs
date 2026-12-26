@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { ROOT, FILES, checkContent, loadContent } from "../scripts/content.mjs";
 import { build, siteUrl } from "../scripts/build.mjs";
+import { renderNotFound } from "../src/template.mjs";
 import { rollOver } from "../scripts/new-year.mjs";
 import { applicationStatus, todayInBloomington } from "../src/application-status.mjs";
 
@@ -25,11 +26,18 @@ test("the day changes at midnight in Bloomington, not in London", () => {
   assert.equal(todayInBloomington(new Date("2027-01-01T05:00:00Z")), "2027-01-01");
 });
 
-test("the site uses the temporary Vercel address until the club's domain is connected", () => {
+test("the site uses the free github.io address until the club's domain is connected", async () => {
   const club = "https://www.assetmanagementclubiu.com";
-  assert.equal(siteUrl(club, "amc-website.vercel.app"), "https://amc-website.vercel.app");
-  assert.equal(siteUrl(club, "assetmanagementclubiu.com"), club);
+  assert.equal(siteUrl(club, "https://amc-iu.github.io/"), "https://amc-iu.github.io");
+  assert.equal(siteUrl(club, "https://amc-iu.github.io/AMC-Website"), "https://amc-iu.github.io/AMC-Website");
+  assert.equal(siteUrl(club, club), club);
   assert.equal(siteUrl(club, ""), club);
+
+  const content = await loadContent();
+  assert.match(renderNotFound(content, "url(fonts/a)"), /href="\/".*home page/s);
+  content.settings.url = "https://amc-iu.github.io/AMC-Website";
+  const page = renderNotFound(content, "url(fonts/a)");
+  for (const link of ['href="/AMC-Website/"', 'href="/AMC-Website/favicon.svg"', "url(/AMC-Website/fonts/a)"]) assert.ok(page.includes(link), link);
 });
 
 test("the current content passes every check", async () => {

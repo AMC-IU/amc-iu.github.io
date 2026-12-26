@@ -5,10 +5,10 @@ import { pathToFileURL } from "node:url";
 import { ROOT, loadContent, report } from "./content.mjs";
 import { todayInBloomington } from "../src/application-status.mjs";
 
-// Until the club's domain is connected in Vercel, link previews and search engines
-// need the temporary .vercel.app address. After that, the address in settings.json is used.
-export function siteUrl(settingsUrl, vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-  return vercelHost?.endsWith(".vercel.app") ? `https://${vercelHost}` : settingsUrl;
+// Until the club's domain is connected, link previews and search engines need the free
+// github.io address, which GitHub passes in. After that, the address in settings.json is used.
+export function siteUrl(settingsUrl, pagesUrl = process.env.PAGES_URL) {
+  return pagesUrl && new URL(pagesUrl).hostname.endsWith(".github.io") ? pagesUrl.replace(/\/$/, "") : settingsUrl;
 }
 
 export async function build({ out = path.join(ROOT, "dist"), today = todayInBloomington(), contentDir } = {}) {

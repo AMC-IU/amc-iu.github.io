@@ -211,7 +211,8 @@ ${js}</script>
 `;
 }
 
-export const renderNotFound = (c, css) => `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Page not found</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg"><style>
-${css.replaceAll("url(fonts/", "url(/fonts/")}</style></head><body><main class="not-found">${logo()}<h1>This page doesn't exist</h1><p>The link may be old or mistyped.</p><a class="button" href="/">Go to the ${esc(c.settings.shortName)} home page</a></main></body></html>
+// Shown at any mistyped address, so its links start from the top of the site
+export const renderNotFound = (c, css, root = new URL(c.settings.url + "/").pathname) => `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Page not found</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="${root}favicon.svg"><style>
+${css.replaceAll("url(fonts/", `url(${root}fonts/`)}</style></head><body><main class="not-found">${logo()}<h1>This page doesn't exist</h1><p>The link may be old or mistyped.</p><a class="button" href="${root}">Go to the ${esc(c.settings.shortName)} home page</a></main></body></html>
 `;

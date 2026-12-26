@@ -6,7 +6,7 @@ New to this? Read this page. Taking over from last year's team? Read [HANDOFF.md
 
 ## Change something
 
-**With forms (easiest).** Go to https://app.pagescms.org, sign in with GitHub and open this repository. Pick a page on the left, edit the form and save. The live site updates in about a minute.
+**With forms (easiest).** Go to https://app.pagescms.org, sign in with GitHub and open this repository. Pick a page on the left, edit the form and save. The live site updates in a minute or two.
 
 **On GitHub.** Open the file in the `content` folder, click the pencil, make the change and click "Commit changes". Keep the quotation marks and commas as they are.
 
@@ -23,7 +23,7 @@ New to this? Read this page. Taking over from last year's team? Read [HANDOFF.md
 | Email, phone, address, introduction | `content/settings.json` |
 | Photos | `public/images/team` |
 
-If a change has a mistake in it, the site keeps showing the last good version. The error in Vercel or under the "Actions" tab on GitHub says which file to fix and how. To undo a change, open the file's "History" on GitHub and copy back the older version.
+If a change has a mistake in it, the site keeps showing the last good version. The error under the "Actions" tab on GitHub says which file to fix and how. To undo a change, open the file's "History" on GitHub and copy back the older version.
 
 ## Good to know
 
@@ -31,7 +31,7 @@ If a change has a mistake in it, the site keeps showing the last good version. T
 - **LinkedIn links** look like `https://www.linkedin.com/in/their-name/`. Leave the field blank and the name shows without a link.
 - **Board order.** List people alphabetically by last name within each group. Tracks show as a grid of equal blocks; a group with `"wide": true` runs across the full width.
 - **Photos** should be square, about 800 by 800 pixels.
-- **Everything here can be read by anyone** if the repository is public. Keep phone numbers and other private details of members out of it.
+- **Everything here can be read by anyone.** The repository has to be public, because free GitHub organizations can only publish public ones. Keep phone numbers and other private details of members out of it.
 
 ## Work on it on your own computer
 
@@ -60,7 +60,8 @@ src/         the design
   metal-bull.js            lights the metal bull on the opening screen
 scripts/     build, preview, check, new-year
 tests/       automatic tests
-.pages.yml   sets up the edit forms
+.pages.yml   sets up the edit forms (Pages CMS)
+.github/     tests each change and puts it live (GitHub Pages)
 ```
 
 The build uses only Node.js itself, with no packages to update, so it should still work years from now. If you add a field to a content file, add it to `.pages.yml` too; a test will remind you.
