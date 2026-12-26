@@ -8,7 +8,7 @@ The code lives in the club's GitHub organization: https://github.com/AMC-IU/AMC-
 
 1. In the club's Vercel account, import `AMC-IU/AMC-Website` as a new project. `vercel.json` already holds the build settings. The old site stays up while you check the new one.
 2. Keep the repository public. Vercel's free plan doesn't deploy private repositories owned by an organization. Never put passwords or personal phone numbers in it.
-3. Check the link Vercel gives you. Then move assetmanagementclubiu.com from the old project to the new one, and keep the old project for a week or two in case you need to go back.
+3. Check the link Vercel gives you. The site can run on that link for as long as you need. When you have access to the domain, move assetmanagementclubiu.com from the old project to the new one, then press Redeploy on the latest deployment so link previews and search engines pick up the new address. Keep the old project for a week or two in case you need to go back.
 4. Sign in at https://app.pagescms.org with GitHub and give it access to this repository.
 
 ## Every year

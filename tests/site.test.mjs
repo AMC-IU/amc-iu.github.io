@@ -4,7 +4,7 @@ import { mkdtemp, readFile, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { ROOT, FILES, checkContent, loadContent } from "../scripts/content.mjs";
-import { build } from "../scripts/build.mjs";
+import { build, siteUrl } from "../scripts/build.mjs";
 import { rollOver } from "../scripts/new-year.mjs";
 import { applicationStatus, todayInBloomington } from "../src/application-status.mjs";
 
@@ -23,6 +23,13 @@ test("applications switch on the right days", () => {
 test("the day changes at midnight in Bloomington, not in London", () => {
   assert.equal(todayInBloomington(new Date("2027-01-01T04:59:00Z")), "2026-12-31");
   assert.equal(todayInBloomington(new Date("2027-01-01T05:00:00Z")), "2027-01-01");
+});
+
+test("the site uses the temporary Vercel address until the club's domain is connected", () => {
+  const club = "https://www.assetmanagementclubiu.com";
+  assert.equal(siteUrl(club, "amc-website.vercel.app"), "https://amc-website.vercel.app");
+  assert.equal(siteUrl(club, "assetmanagementclubiu.com"), club);
+  assert.equal(siteUrl(club, ""), club);
 });
 
 test("the current content passes every check", async () => {
