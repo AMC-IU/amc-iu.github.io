@@ -195,7 +195,7 @@ h1 .word { display: block; }
 .blocks .group { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 20px; padding-bottom: 48px; }
 .blocks ul { display: grid; align-content: start; gap: 12px; }
 .blocks li:has(> span) + li { margin-top: 6px; }
-.person-link { text-decoration: none; background: linear-gradient(var(--red) 0 0) no-repeat right 100% / 100% 1px; padding-bottom: 2px; transition: background-size .5s var(--ease); }
+.person-link, .person-name { text-decoration: none; background: linear-gradient(var(--red) 0 0) no-repeat right 100% / 100% 1px; padding-bottom: 2px; transition: background-size .5s var(--ease); }
 .past { border-top: 1px solid #d5d5d5; interpolate-size: allow-keywords; }
 .past:last-child { border-bottom: 1px solid #d5d5d5; }
 .past summary { display: flex; justify-content: space-between; align-items: center; min-height: 84px; font-weight: 540; cursor: pointer; list-style: none; }
