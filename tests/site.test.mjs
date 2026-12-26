@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { ROOT, FILES, checkContent, loadContent } from "../scripts/content.mjs";
 import { build, siteUrl } from "../scripts/build.mjs";
-import { renderNotFound } from "../src/template.mjs";
+import { esc, renderNotFound, renderPage } from "../src/template.mjs";
 import { rollOver } from "../scripts/new-year.mjs";
 import { applicationStatus, todayInBloomington } from "../src/application-status.mjs";
 
@@ -112,4 +112,24 @@ test("every content file can be edited in the online editor", async () => {
     };
     walk(JSON.parse(await readFile(path.join(ROOT, "content", f + ".json"), "utf8")));
   }
+});
+
+test("typed apostrophes come out as proper ones", () => {
+  assert.equal(esc("Cohort '28 isn't full"), "Cohort ’28 isn’t full");
+  assert.equal(esc("<b>"), "&lt;b&gt;");
+});
+
+test("lists left empty in the edit forms don't break the page", async () => {
+  const c = await loadContent();
+  delete c.testimonials.quotes; delete c["past-boards"].boards; delete c.team.groups[0].members;
+  const page = renderPage(c, { today: "2027-01-10", css: "", js: "" });
+  assert.ok(!page.includes("undefined"));
+  assert.ok(!page.includes("data-step"));
+  assert.ok(rollOver(c.team, { boards: [] }, "2030-2031").past.boards.length);
+});
+
+test("an iPhone photo in the wrong format is explained", async () => {
+  const c = await loadContent();
+  c.team.presidents[0].photo = "/images/team/me.HEIC";
+  assert.match((await checkContent(c)).errors.join(), /JPG, PNG or WebP/);
 });

@@ -10,7 +10,9 @@ const loadBull = (url) => bullPicture ??= fetch(url).then((r) => {
   return r.blob();
 }).then((blob) => createImageBitmap(blob));
 
-async function metalBull(box) {
+// Phones sometimes take the graphics card back from a page left in the background.
+// The plain logo stands in, then the bull is set up again when the visitor returns.
+async function metalBull(box, tries = 0) {
   const room = box.closest(".hero-stage");
   const plain = () => { box.classList.remove("ready"); box.classList.add("plain"); room?.classList.add("lit"); };
   const canvas = document.createElement("canvas");
@@ -106,9 +108,10 @@ async function metalBull(box) {
 
   const origin = { x: 0.52, y: 0.44 }; // the middle of the bull
   const aim = { x: 0, y: 0, tx: 0, ty: 0 }, spot = { x: 0.5, y: 0.4, tx: 0.5, ty: 0.4, near: 0, tnear: 0 };
-  let visible = false, frame = 0, start = 0, waveAt = 0, wave = 0, rested = 0, loaded = false, arriving = opening && !calm, quality = 1, last = 0, spent = 0, counted = 0, before = 0, settled = false;
+  let visible = false, frame = 0, start = 0, waveAt = 0, wave = 0, rested = 0, loaded = false, arriving = opening && !calm && !tries, quality = 1, last = 0, spent = 0, counted = 0, before = 0, settled = false;
   // The opening bull stays pinned under the next sheet, so stop drawing once it is covered
-  const live = () => visible && !(opening && scrollY > innerHeight * 1.02);
+  const over = new AbortController(), { signal } = over;
+  const live = () => visible && !signal.aborted && !(opening && scrollY > innerHeight * 1.02);
   // The arrival waits for the page, its fonts and its pictures, then for a quiet moment
   Promise.all([document.fonts?.ready, document.readyState === "complete" || new Promise((r) => addEventListener("load", r, { once: true }))]).then(() => { loaded = true; });
   const size = () => {
@@ -157,12 +160,12 @@ async function metalBull(box) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (live() && !calm) frame = requestAnimationFrame(draw);
   };
-  const go = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  const go = () => { if (!frame && !signal.aborted) frame = requestAnimationFrame(draw); };
   box.append(canvas);
   size();
-  new ResizeObserver(() => { size(); go(); }).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (live()) go(); }).observe(box);
-  addEventListener("scroll", () => { if (!calm && live()) go(); }, { passive: true });
+  const sizes = new ResizeObserver(() => { size(); go(); }), views = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (live()) go(); });
+  sizes.observe(canvas); views.observe(box);
+  addEventListener("scroll", () => { if (!calm && live()) go(); }, { passive: true, signal });
   const point = (e) => {
     const r = canvas.getBoundingClientRect();
     spot.tx = (e.clientX - r.left) / r.width; spot.ty = ((e.clientY - r.top) / r.height) * 1.24;
@@ -173,14 +176,21 @@ async function metalBull(box) {
     const r = canvas.getBoundingClientRect();
     if (e.clientY < r.top - 80 || e.clientY > r.bottom + 80) return;
     point(e); spot.x = origin.x = spot.tx; spot.y = origin.y = spot.ty; waveAt = performance.now(); arriving = false;
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { spot.tnear = 0; aim.tx = aim.ty = 0; });
+  }, { passive: true, signal });
+  document.documentElement.addEventListener("pointerleave", () => { spot.tnear = 0; aim.tx = aim.ty = 0; }, { signal });
   addEventListener("pointermove", (e) => {
     if (!live()) return;
     point(e);
     if (e.pointerType === "touch") return;
     aim.tx = (e.clientX / innerWidth - 0.5) * 1.5; aim.ty = (0.5 - e.clientY / innerHeight) * 1.1;
-  }, { passive: true });
-  canvas.addEventListener("webglcontextlost", () => { visible = false; canvas.remove(); plain(); });
+  }, { passive: true, signal });
+  canvas.addEventListener("webglcontextlost", () => {
+    over.abort(); sizes.disconnect(); views.disconnect(); cancelAnimationFrame(frame);
+    canvas.remove(); plain();
+    if (tries === 3) return;
+    const again = () => { if (document.hidden) return; document.removeEventListener("visibilitychange", again); setTimeout(() => metalBull(box, tries + 1).catch(plain), 600); };
+    document.addEventListener("visibilitychange", again); again();
+  });
+  box.classList.remove("plain");
   box.classList.add("ready");
 }

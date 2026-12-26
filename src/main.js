@@ -13,31 +13,39 @@ const wide = matchMedia("(min-width: 901px) and (min-height: 560px)");
   for (const el of $$("[data-metal]")) near.observe(el);
 }
 
-// Application status: recalculated for today's date on every visit.
+// Application status: worked out for today's date on every visit, and again when someone
+// comes back to a tab they left open, so nobody sees yesterday's answer.
 // Add ?preview-date=2027-01-10 to the address to see another day.
 {
   const box = $("[data-application]");
   const app = JSON.parse(box.dataset.application);
   const asked = new URLSearchParams(location.search).get("preview-date");
-  const today = /^\d{4}-\d\d-\d\d$/.test(asked ?? "") ? asked : todayInBloomington();
-  const st = applicationStatus(app, today);
-  for (const el of $$("[data-app]")) {
-    el.textContent = st[el.dataset.app];
-    el.hidden = !el.textContent;
-  }
-  for (const el of $$("[data-app-link]")) {
-    const hero = el.dataset.appLink === "hero";
-    const href = hero ? st.href : st.applyHref;
-    el.textContent = hero ? st.button : st.applyButton;
-    el.hidden = !el.textContent;
-    el.href = href || "#apply";
-    if (/^https/.test(href)) { el.target = "_blank"; el.rel = "noopener"; } else el.removeAttribute("target");
-  }
-  $(".window").style.setProperty("--t", st.progress);
+  const preview = /^\d{4}-\d\d-\d\d$/.test(asked) && Date.parse(asked) ? asked : "";
+  let shown = "";
+  const show = () => {
+    const today = preview || todayInBloomington();
+    if (today === shown) return;
+    shown = today;
+    const st = applicationStatus(app, today);
+    for (const el of $$("[data-app]")) {
+      el.textContent = st[el.dataset.app];
+      el.hidden = !el.textContent;
+    }
+    for (const el of $$("[data-app-link]")) {
+      const hero = el.dataset.appLink === "hero";
+      const href = hero ? st.href : st.applyHref;
+      el.textContent = hero ? st.button : st.applyButton;
+      el.hidden = !el.textContent;
+      el.href = href || "#apply";
+      if (/^https/.test(href)) { el.target = "_blank"; el.rel = "noopener"; } else el.removeAttribute("target");
+    }
+    $(".window").style.setProperty("--t", st.progress);
+    $("[data-year]").textContent = todayInBloomington().slice(0, 4); // the footer
+  };
+  show();
+  document.addEventListener("visibilitychange", () => document.hidden || show());
+  addEventListener("pageshow", show);
 }
-
-// The year in the footer stays right without a rebuild
-$("[data-year]").textContent = todayInBloomington().slice(0, 4);
 
 // Printing shows everything, including what has not been scrolled to yet
 addEventListener("beforeprint", () => {
@@ -79,7 +87,8 @@ addEventListener("beforeprint", () => {
     const spot = target.getBoundingClientRect();
     if (!target.matches(":focus-visible") || b.getBoundingClientRect().top > spot.bottom) return;
     const start = a.parentElement.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: Math.max(start, start + spot.top - a.getBoundingClientRect().top - innerHeight * 0.5), behavior: "instant" });
+    const down = Math.min(spot.top - a.getBoundingClientRect().top - innerHeight * 0.5, a.offsetHeight - innerHeight);
+    scrollTo({ top: start + Math.max(0, down), behavior: "instant" });
   });
   let queued = false, last = scrollY, tone = "", here = "", out = 0, track = null, sideways = false, current = null, then = 0;
 
@@ -93,7 +102,7 @@ addEventListener("beforeprint", () => {
     root.classList.toggle("sideways", sideways);
     current = null;
     if (sideways) {
-      track = { width: run.offsetWidth, max: run.offsetWidth - innerWidth, left: phases.map((p) => p.offsetLeft), span: phases.map((p) => p.offsetWidth) };
+      track = { width: run.offsetWidth, max: run.offsetWidth - innerWidth, left: phases.map((p) => p.offsetLeft), span: phases.map((p) => p.offsetWidth), tall: market.offsetHeight };
     } else run.style.transform = "";
   };
 
@@ -118,9 +127,13 @@ addEventListener("beforeprint", () => {
     queued = false;
     const beat = Math.min(now - then, 50); then = now;
     const vh = innerHeight, y = scrollY;
+    // Measure everything first and change things after, so the browser lays the page out only once
+    const top = (el) => el.getBoundingClientRect().top;
+    const tops = tones.map(top), nexts = calm ? [] : stacks.map(([, b]) => top(b));
+    const w = words.getBoundingClientRect(), box = program.getBoundingClientRect();
+    const stacked = !sideways && box.top < vh && box.bottom > 0 && { run: run.getBoundingClientRect(), phases: phases.map(top) };
 
     // Header: takes the colour of the section beneath it, leaves on the way down
-    const tops = tones.map((el) => el.getBoundingClientRect().top);
     const under = tones[tops.findLastIndex((top) => top <= 40)]?.dataset.tone ?? "black";
     if (under !== tone) header.dataset.on = tone = under;
     // and underlines the section being read
@@ -138,16 +151,13 @@ addEventListener("beforeprint", () => {
       }
     }
 
-    if (!calm) for (const [a, b] of stacks) {
-      const top = b.getBoundingClientRect().top;
-      if (top > -vh && top < vh * 1.2) a.style.opacity = (1 - clamp((vh - top) / vh) * 0.65).toFixed(3);
-    }
+    nexts.forEach((next, i) => {
+      if (next > -vh && next < vh * 1.2) stacks[i][0].style.opacity = (1 - clamp((vh - next) / vh) * 0.65).toFixed(3);
+    });
 
     // The statement fills in word by word
-    const w = words.getBoundingClientRect();
     if (w.top < vh && w.bottom > 0) words.style.setProperty("--s", calm ? 1 : clamp((vh * 0.86 - w.top) / (vh * 0.5)).toFixed(3));
 
-    const box = program.getBoundingClientRect();
     if (box.top < vh && box.bottom > 0) {
       if (sideways) {
         const goal = steps(clamp(-box.top / (box.height - vh)));
@@ -160,12 +170,12 @@ addEventListener("beforeprint", () => {
         const { shift, p } = current, at = p * (line.length - 1), i = Math.min(line.length - 2, Math.floor(at));
         lit.style.setProperty("--p", p.toFixed(4));
         run.style.transform = `translate3d(${-shift}px,0,0)`;
-        dot.style.transform = `translate3d(${p * market.offsetWidth}px,${((line[i] + (line[i + 1] - line[i]) * (at - i)) / 100) * market.offsetHeight}px,0)`;
+        dot.style.transform = `translate3d(${p * track.width}px,${((line[i] + (line[i + 1] - line[i]) * (at - i)) / 100) * track.tall}px,0)`;
         phases.forEach((el, n) => el.classList.toggle("reached", n <= goal.active));
       } else {
-        const r = run.getBoundingClientRect(), p = calm ? 1 : clamp((vh * 0.7 - r.top) / r.height);
+        const { run: r, phases: at } = stacked, p = calm ? 1 : clamp((vh * 0.7 - r.top) / r.height);
         run.style.setProperty("--p", p.toFixed(4)); lit.style.setProperty("--p", p.toFixed(4));
-        phases.forEach((el) => el.classList.toggle("reached", calm || el.getBoundingClientRect().top < vh * 0.82));
+        phases.forEach((el, n) => el.classList.toggle("reached", calm || at[n] < vh * 0.82));
       }
     }
   };
@@ -212,14 +222,15 @@ addEventListener("beforeprint", () => {
   const strip = $(".quotes");
   if (strip) {
     const buttons = $$("[data-step]");
+    const quotes = [...strip.children], bar = $(".voices-bar i");
+    bar.style.width = 100 / quotes.length + "%";
     const sync = () => {
-      buttons[0].disabled = strip.scrollLeft < 8;
-      buttons[1].disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
-      const middle = strip.scrollLeft + strip.clientWidth * 0.4;
-      for (const f of strip.children) f.classList.toggle("near", f.offsetLeft <= middle && f.offsetLeft + f.offsetWidth > middle);
-      const n = strip.children.length, at = strip.scrollLeft / (strip.scrollWidth - strip.clientWidth || 1);
-      $(".voices-bar i").style.transform = `translateX(${at * (n - 1) * 100}%)`;
-      $(".voices-bar i").style.width = 100 / n + "%";
+      const left = strip.scrollLeft, end = strip.scrollWidth - strip.clientWidth, middle = left + strip.clientWidth * 0.4;
+      const near = quotes.map((f) => f.offsetLeft <= middle && f.offsetLeft + f.offsetWidth > middle);
+      buttons[0].disabled = left < 8;
+      buttons[1].disabled = left > end - 8;
+      quotes.forEach((f, i) => f.classList.toggle("near", near[i]));
+      bar.style.transform = `translateX(${(left / (end || 1)) * (quotes.length - 1) * 100}%)`;
     };
     const step = (n) => {
       const [a, b] = strip.children;

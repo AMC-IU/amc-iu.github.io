@@ -73,7 +73,8 @@ export async function checkContent(c, root = ROOT) {
     person("team", p, true);
     if (p.photo) {
       const info = await stat(path.join(root, "public", p.photo)).catch(() => null);
-      if (!info) bad("team", `${p.name}'s photo was not found at public${p.photo}.`);
+      if (!/\.(jpe?g|png|webp|avif)$/i.test(p.photo)) bad("team", `${p.name}'s photo must be a JPG, PNG or WebP. iPhone photos (HEIC) need converting first.`);
+      else if (!info) bad("team", `${p.name}'s photo was not found at public${p.photo}.`);
       else if (info.size > 600_000) notes.push(`${p.name}'s photo is ${Math.round(info.size / 1024)} KB. Resize it to about 800 by 800 pixels so the page stays fast.`);
     }
   }

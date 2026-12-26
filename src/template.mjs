@@ -3,8 +3,9 @@ import { logo } from "./logo.mjs";
 import { graphic, marketLine } from "./graphics.mjs";
 import { applicationStatus, longDate } from "./application-status.mjs";
 
+// Makes text safe to put in the page, and turns typed apostrophes (it's, '27) into proper ones
 export const esc = (s = "") =>
-  String(s).replace(/(\w)'(?=\w)/g, "$1’").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  String(s).replace(/(\w)'(?=\w)|(^|[\s("])'(?=\d\d)/g, "$1$2’").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // Headings that wipe up from behind an edge, word by word.
 const line = (s) => s.split(" ").map((w, i) => `<span class="word"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
 const each = (list, fn) => (list ?? []).map(fn).join("");
@@ -19,7 +20,7 @@ const personName = (p) => p.linkedin
 const person = (p, i = 0) => `<li style="--i:${i}"><strong>${personName(p)}</strong>${[p.role, p.detail].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join("")}</li>`;
 const group = (g, i = 0) => `
   <section class="group${g.wide ? " wide" : ""}" style="--g:${i}"${g.wide ? " data-watch" : ""}>
-    <h4>${esc(g.title)}${g.role ? `<span>${esc(g.role)}</span>` : ""}</h4>
+    <h3>${esc(g.title)}${g.role ? `<span>${esc(g.role)}</span>` : ""}</h3>
     <ul style="--count:${g.members.length}">${each(g.members, person)}</ul>
   </section>`;
 
@@ -28,7 +29,7 @@ const group = (g, i = 0) => `
 function directory(groups) {
   let html = "", block = [];
   const flush = () => { if (block.length) html += `<div class="blocks" data-watch>${block.map(group).join("")}</div>`; block = []; };
-  for (const g of groups.filter(hasMembers)) {
+  for (const g of (groups ?? []).filter(hasMembers)) {
     if (g.wide) { flush(); html += group(g); } else block.push(g);
   }
   flush();
@@ -69,12 +70,17 @@ export function renderPage(c, { today, css, js }) {
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="${esc(s.url)}/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(s.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(s.searchDescription)}">
 <meta property="og:url" content="${esc(s.url)}/">
 <meta property="og:image" content="${esc(s.url)}/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(s.name)} logo: a bull charging up a rising chart">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="images/bull-metal.webp" as="fetch" type="image/webp" crossorigin fetchpriority="low">
 <script>document.documentElement.classList.add("js")</script>
@@ -163,7 +169,7 @@ ${css}</style>
 </div>
 
 <div class="stack">
-${testimonials.quotes.length ? `<section class="voices under" aria-labelledby="voices-title" data-tone="coal">
+${testimonials.quotes?.length ? `<section class="voices under" aria-labelledby="voices-title" data-tone="coal">
   <div class="voices-head"><h2 id="voices-title">${esc(testimonials.heading)}</h2>
     <div class="voices-nav"><button type="button" data-step="-1" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-step="1" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
   <div class="quotes" tabindex="0" role="group" aria-label="Member quotes">${each(testimonials.quotes, (q) => `
@@ -194,7 +200,7 @@ ${testimonials.quotes.length ? `<section class="voices under" aria-labelledby="v
 
 <footer class="site-footer" id="contact" data-tone="black">
   <div class="footer-main">
-    <div class="footer-contact"><h2>Contact</h2><address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(s.phone.replace(/\D/g, ""))}">${esc(s.phone)}</a>` : ""}</address></div>
+    <div class="footer-contact"><h2>Contact</h2><address><a href="mailto:${esc(s.email)}">${esc(s.email)}</a>${s.phone ? `<a href="tel:${esc(s.phone.replace(/[^\d+]/g, "").replace(/^(?=\d{10}$)/, "+1"))}">${esc(s.phone)}</a>` : ""}</address></div>
     <a class="footer-brand" href="#top">${logo()}<strong>${esc(s.name)}</strong><span>${esc(s.school)}</span></a>
     <div class="footer-place"><h2>Location</h2><p>${s.address.map(esc).join("<br>")}</p></div>
   </div>
@@ -214,5 +220,5 @@ ${js}</script>
 // Shown at any mistyped address, so its links start from the top of the site
 export const renderNotFound = (c, css, root = new URL(c.settings.url + "/").pathname) => `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Page not found</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="${root}favicon.svg"><style>
-${css.replaceAll("url(fonts/", `url(${root}fonts/`)}</style></head><body><main class="not-found">${logo()}<h1>This page doesn't exist</h1><p>The link may be old or mistyped.</p><a class="button" href="${root}">Go to the ${esc(c.settings.shortName)} home page</a></main></body></html>
+${css.replaceAll("url(fonts/", `url(${root}fonts/`)}</style></head><body><main class="not-found">${logo()}<h1>This page doesn’t exist</h1><p>The link may be old or mistyped.</p><a class="button" href="${root}">Go to the ${esc(c.settings.shortName)} home page</a></main></body></html>
 `;

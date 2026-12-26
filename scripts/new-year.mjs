@@ -12,11 +12,11 @@ export function rollOver(team, past, year) {
   if (label === team.year || past.boards.some((b) => b.year === label)) throw new Error(`${label} is already on the site.`);
   const keep = ({ name, linkedin, detail }) => ({ name, linkedin, detail });
   const groups = team.groups
-    .map((g) => ({ ...g, members: g.members.filter((p) => p.name !== "To be announced") }))
+    .map((g) => ({ ...g, members: (g.members ?? []).filter((p) => p.name !== "To be announced") }))
     .filter((g) => g.members.length);
-  const presidents = team.presidents.map((p) => ({ ...keep(p), detail: [p.role, p.detail].filter(Boolean).join(", ") }));
+  const presidents = team.presidents.filter((p) => p.name !== "To be announced").map((p) => ({ ...keep(p), detail: [p.role, p.detail].filter(Boolean).join(", ") }));
   return {
-    past: { boards: [{ year: team.year, groups: [{ title: "Presidents", role: "", wide: true, members: presidents }, ...groups] }, ...past.boards] },
+    past: { boards: [{ year: team.year, groups: [{ title: "Presidents", role: "", wide: true, members: presidents }, ...groups].filter((g) => g.members.length) }, ...past.boards] },
     team: {
       year: label,
       presidents: team.presidents.map((p) => ({ name: "To be announced", role: p.role, detail: "", linkedin: "", photo: "" })),

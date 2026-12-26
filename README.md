@@ -52,7 +52,7 @@ npm run new-year -- 2027-2028     archive this board and start the next
 
 ```
 content/     the words, names, dates and links
-public/      photos, font, sharing image (copied as they are)
+public/      photos, font, sharing image, phone icon (copied as they are)
 src/         the design
   template.mjs             page structure
   styles.css               look and animation; colours are at the top
