@@ -16,7 +16,7 @@ New to this? Read this page. Taking over from last year's team? Read [HANDOFF.md
 | Board members and LinkedIn links | `content/team.json` |
 | Previous boards | `content/past-boards.json` |
 | Placement numbers | `content/results.json` |
-| Program weeks and the three columns above them | `content/program.json` |
+| Program weeks and the three columns in About | `content/program.json` |
 | Tracks | `content/tracks.json` |
 | Member quotes | `content/testimonials.json` |
 | Club story and founders | `content/story.json` |

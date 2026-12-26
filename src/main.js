@@ -49,7 +49,7 @@ addEventListener("beforeprint", () => {
 {
   const button = $(".menu-button"), root = document.documentElement;
   const set = (open) => { button.setAttribute("aria-expanded", open); root.classList.toggle("menu-open", open); $("main").inert = $(".site-footer").inert = open; };
-  matchMedia("(min-width: 821px)").addEventListener("change", (e) => e.matches && set(false));
+  matchMedia("(min-width: 1001px)").addEventListener("change", (e) => e.matches && set(false));
   button.addEventListener("click", () => set(button.getAttribute("aria-expanded") !== "true"));
   $("#site-nav").addEventListener("click", (e) => e.target.closest("a") && set(false));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("menu-open")) { set(false); button.focus(); } });
@@ -81,7 +81,7 @@ addEventListener("beforeprint", () => {
     const start = a.parentElement.getBoundingClientRect().top + scrollY;
     scrollTo({ top: Math.max(start, start + spot.top - a.getBoundingClientRect().top - innerHeight * 0.5), behavior: "instant" });
   });
-  let queued = false, last = scrollY, tone = "", here = "", out = 0, sideways = false, current = null, then = 0;
+  let queued = false, last = scrollY, tone = "", here = "", out = 0, track = null, sideways = false, current = null, then = 0;
 
   // The sideways run is only used when every word of it fits on the screen.
   // Otherwise (short windows, large text, phones) the phases stack and scroll normally.
@@ -92,7 +92,9 @@ addEventListener("beforeprint", () => {
       && phases.every((p) => p.getBoundingClientRect().bottom - view.getBoundingClientRect().top <= innerHeight - 20);
     root.classList.toggle("sideways", sideways);
     current = null;
-    if (!sideways) run.style.transform = "";
+    if (sideways) {
+      track = { width: run.offsetWidth, max: run.offsetWidth - innerWidth, left: phases.map((p) => p.offsetLeft), span: phases.map((p) => p.offsetWidth) };
+    } else run.style.transform = "";
   };
 
   // Scrolling moves in stretches: glide to a phase, hold still while it is read, glide on.
@@ -100,13 +102,13 @@ addEventListener("beforeprint", () => {
   const steps = (s) => {
     const at = s * count, i = Math.min(count - 1, Math.floor(at)), t = at - i;
     const glide = i ? ease(clamp(t / 0.45)) : 1;
-    const from = i ? i - 1 : 0, width = run.offsetWidth, max = width - innerWidth;
-    const stop = (n) => Math.min(max, (n * width) / count);
-    const head = (n, f) => (n + f) / count;
+    const from = i ? i - 1 : 0, { width, max, left, span } = track;
+    const stop = (n) => Math.min(max, left[n]);
+    const head = (n, f) => (left[n] + f * span[n]) / width;
     const rest = i === count - 1 ? 1 : 0.72;
     return {
       shift: stop(from) + (stop(i) - stop(from)) * glide,
-      p: i ? head(i - 1, 0.72) + (head(i, 0.3) - head(i - 1, 0.72)) * glide + (rest - 0.3) / count * clamp((t - 0.45) / 0.55)
+      p: i ? head(i - 1, 0.72) + (head(i, 0.3) - head(i - 1, 0.72)) * glide + (head(i, rest) - head(i, 0.3)) * clamp((t - 0.45) / 0.55)
            : head(0, 0.72 * clamp(t)),
       active: i && glide < 0.5 ? i - 1 : i,
     };

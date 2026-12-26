@@ -35,7 +35,7 @@ function directory(groups) {
   return `<div class="directory">${html}</div>`;
 }
 
-const nav = [["Program", "program"], ["Tracks", "tracks"], ["Team", "team"], ["Story", "story"]];
+const nav = [["About", "about"], ["Program", "program"], ["Tracks", "tracks"], ["Results", "results"], ["Team", "team"], ["Story", "story"]];
 
 // Numbers that roll into place, one strip of 0-9 per digit.
 function rollingNumber(item) {
@@ -112,13 +112,7 @@ ${css}</style>
 </section>
 
 <div class="sheet">
-<section class="results" id="results" data-tone="light">
-  <div class="section-head" data-watch><h2>${line(results.heading)}</h2><p>${esc(results.source)}</p></div>
-  <ul class="numbers">${each(results.items, (r) => `
-    <li data-watch><b>${rollingNumber(r)}</b><span>${esc(r.label)}</span></li>`)}</ul>
-</section>
-
-<section class="pillars" id="pillars" data-tone="light">
+<section class="about" id="about" data-nav="about" data-tone="light">
   <h2 class="fill-words" style="--n:${program.pillarsHeading.split(" ").length}">${each(program.pillarsHeading.split(" "), (w, i) => `<span style="--i:${i}">${esc(w)}</span> `)}</h2>
   <dl>${each(program.pillars, (p, i) => `<div data-watch style="--i:${i}"><dt>${esc(p.title)}</dt><dd>${esc(p.text)}</dd></div>`)}</dl>
 </section>
@@ -129,7 +123,7 @@ ${css}</style>
   <div class="program-view">
     <div class="program-head">
       <h2 data-watch>${line(program.heading)}</h2>
-      <div class="program-skips"><a class="skip-ahead skip-up" href="#pillars" aria-label="Skip up, past the program section" title="Skip up"><span>Up</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7"/></svg></a><a class="skip-ahead" href="#tracks">Skip to tracks<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></a></div>
+      <div class="program-skips"><a class="skip-ahead skip-up" href="#about" aria-label="Skip up, past the program section" title="Skip up"><span>Up</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7"/></svg></a><a class="skip-ahead" href="#tracks">Skip to tracks<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></a></div>
     </div>
     <div class="program-run">
       ${marketLine()}
@@ -149,6 +143,13 @@ ${css}</style>
   </ul></div>
 </section>
 
+<div class="sheet">
+<section class="results" id="results" data-nav="results" data-tone="light">
+  <div class="section-head" data-watch><h2>${line(results.heading)}</h2><p>${esc(results.source)}</p></div>
+  <ul class="numbers">${each(results.items, (r) => `
+    <li data-watch><b>${rollingNumber(r)}</b><span>${esc(r.label)}</span></li>`)}</ul>
+</section>
+
 <section class="team" id="team" data-nav="team" data-tone="light">
   <div class="section-head centred" data-watch><h2>${line("Executive board")}</h2><p>${esc(team.year)}</p></div>
   <ul class="presidents">${each(team.presidents, (p, i) => `
@@ -158,6 +159,7 @@ ${css}</style>
   ${directory(team.groups)}
   ${each(past, (b) => `<details class="past"><summary><span>${esc(b.year)} executive board</span><i aria-hidden="true"></i></summary>${directory(b.groups)}</details>`)}
 </section>
+</div>
 </div>
 
 <div class="stack">
