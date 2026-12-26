@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 40px; }
 .section-head p { color: var(--steel); }
 
-.button { position: relative; isolation: isolate; overflow: clip; display: inline-flex; align-items: center; min-height: 58px; padding: 0 34px; border-radius: 29px; font-weight: 540; text-decoration: none; color: var(--white); background: var(--red); transition: color .4s, translate .6s var(--ease); }
+.button { position: relative; isolation: isolate; overflow: clip; display: inline-flex; align-items: center; min-height: 58px; padding: 0 34px; border-radius: 29px; font-weight: 540; text-decoration: none; color: var(--white); background: var(--red); transition: color .4s; }
 .button::before, .nav-apply::before { content: ""; position: absolute; z-index: -1; left: -10%; top: 100%; width: 120%; aspect-ratio: 1; border-radius: 50%; background: var(--white); transition: transform .7s var(--ease); }
 
 /* Header */
@@ -57,7 +57,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 nav { display: flex; align-items: center; gap: 34px; }
 nav a { text-decoration: none; }
 nav a:not(.nav-apply) { padding: 10px 0; background: linear-gradient(currentColor 0 0) no-repeat right calc(100% - 8px) / 0 1px; transition: background-size .5s var(--ease); }
-.nav-apply { position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 22px; font-weight: 540; color: var(--bar); background: var(--ink); transition: color .4s, background .4s, translate .6s var(--ease); }
+.nav-apply { position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 22px; font-weight: 540; color: var(--bar); background: var(--ink); transition: color .4s, background .4s; }
+nav a[data-current]:not(.nav-apply) { background-size: 100% 1px; background-position: left calc(100% - 8px); }
 .nav-apply::before { background: var(--red); }
 .menu-button { display: none; }
 
@@ -104,7 +105,7 @@ h1 .word { display: block; }
 
 /* Statement */
 .pillars { padding: var(--space) var(--gutter); }
-.fill-words { --s: 1; font-size: clamp(44px, 9vw, 168px); line-height: 1; letter-spacing: -.032em; text-wrap: wrap; }
+.fill-words { --s: 1; max-width: 12em; font-size: clamp(42px, 7vw, 132px); line-height: 1; letter-spacing: -.032em; text-wrap: wrap; }
 .fill-words span { white-space: nowrap; opacity: clamp(.13, calc(var(--s) * (var(--n) + 1) - var(--i)), 1); }
 .pillars dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 44px clamp(28px, 4vw, 72px); margin-top: clamp(64px, 8vw, 128px); }
 .pillars dt { font-size: 23px; font-weight: 540; letter-spacing: -.015em; line-height: 1.2; margin-bottom: 14px; }
@@ -138,11 +139,8 @@ h1 .word { display: block; }
 .program-run::after { background: var(--red); transform: scaleY(var(--p)); transform-origin: top; }
 .phase + .phase { margin-top: 64px; }
 
-/* The light that follows the pointer */
-.glow { position: absolute; z-index: 0; left: -360px; top: -360px; width: 720px; height: 720px; pointer-events: none; opacity: 0; transition: opacity .8s; background: radial-gradient(closest-side, #ffffff17, #ffffff08 45%, #fff0); }
-.glow.on { opacity: 1; }
 .tracks, .voices, .apply { position: relative; overflow: clip; }
-.tracks > :not(.glow), .voices > :not(.glow), .apply > :not(.glow, .apply-bull), .program-run { position: relative; }
+.track-list, .apply > :not(.apply-bull), .program-run { position: relative; }
 
 /* Tracks */
 .tracks { padding: var(--space) var(--gutter); color: var(--white); background: var(--black); }
@@ -165,6 +163,9 @@ h1 .word { display: block; }
 .tint-stroke { stroke: var(--white); }
 .mid-stroke { stroke: #7d7d7d; }
 
+/* Stacked sections: the first holds still while the next slides over it */
+.stack { position: relative; background: var(--black); }
+
 /* Team */
 .team, .story { position: relative; z-index: 1; margin-top: -28px; border-radius: 28px 28px 0 0; }
 .tracks, .voices { padding-bottom: calc(var(--space) + 28px) !important; }
@@ -180,8 +181,8 @@ h1 .word { display: block; }
 /* The board: everything mirrors around the centre line */
 .centred { flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .directory { margin-top: clamp(56px, 6vw, 96px); text-align: center; }
-.directory > * { border-top: 1px solid #d5d5d5; }
-.group { transition: opacity .4s; }
+.directory > * { position: relative; }
+.directory > *::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: #d5d5d5; }
 .group > :is(h3, h4) { margin: 0; font-size: 18px; font-weight: 560; font-stretch: 100%; line-height: 1.35; letter-spacing: 0; word-spacing: 0; }
 .group h4 span { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; color: var(--steel); }
 .group strong { display: block; font-size: clamp(18px, 1.5vw, 23px); font-weight: 480; letter-spacing: -.012em; line-height: 1.3; }
@@ -321,7 +322,6 @@ h1 .word { display: block; }
   .person-link:hover { background-size: 0 1px; }
   .voices-nav button:not(:disabled):hover { background: var(--white); color: var(--black); }
   .presidents li:hover img { transform: scale(1.03); }
-  .directory:hover .group:not(:hover) { opacity: .4; }
 }
 
 /* Motion. Skipped for visitors who ask their device for less of it. */
@@ -351,6 +351,14 @@ h1 .word { display: block; }
 
   .pillars dl > div { transition: opacity 1s calc(var(--i) * 120ms); }
   .js .pillars dl > div:not(.in) { opacity: 0; }
+
+  .js .stack > .under { position: sticky; top: min(0px, calc(100svh - var(--h, 100svh))); opacity: calc(1 - var(--cover, 0) * .65); }
+
+  /* The board sets itself: each rule draws out from the centre, then the names appear in order */
+  .directory > *::before { transition: transform 1.2s var(--ease); }
+  .js .directory > *:not(.in)::before { transform: scaleX(0); }
+  .directory :is(h3, h4), .directory li { clip-path: inset(-10px); transition: clip-path .8s var(--ease) calc(.12s + var(--g, 0) * 60ms + var(--i, 0) * 60ms); }
+  .js .directory > *:not(.in) :is(h3, h4, li) { clip-path: inset(-10px -10px 110%); }
 
   .portrait { transition: clip-path 1.5s var(--ease) calc(var(--i) * 140ms); clip-path: inset(0 round 20px); }
   .js .presidents li:not(.in) .portrait { clip-path: inset(100% 0 0 round 20px); }
@@ -407,6 +415,9 @@ h1 .word { display: block; }
   .menu-open body { overflow: hidden; }
   .menu-open .site-header { --bar: #000; --ink: #fff; background: #000; transform: none; }
   nav { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); flex-direction: column; align-items: stretch; gap: 0; padding: 20px var(--gutter) 32px; color: var(--white); background: var(--black); clip-path: inset(0 0 100%); visibility: hidden; transition: clip-path .7s var(--ease), visibility 0s .7s; }
+  nav a { opacity: 0; transform: translateY(14px); transition: opacity .3s, transform .6s var(--ease); }
+  .menu-open nav a { opacity: 1; transform: none; transition-delay: .12s; }
+  .menu-open nav a:nth-child(2) { transition-delay: .17s; } .menu-open nav a:nth-child(3) { transition-delay: .22s; } .menu-open nav a:nth-child(4) { transition-delay: .27s; } .menu-open nav a:nth-child(5) { transition-delay: .34s; }
   .menu-open nav { clip-path: inset(0); visibility: visible; transition: clip-path .7s var(--ease), visibility 0s; }
   nav a:not(.nav-apply) { padding: 14px 0; font-size: 40px; font-weight: 480; letter-spacing: -.035em; line-height: 1.1; }
   .nav-apply { margin-top: auto; height: 60px; border-radius: 30px; justify-content: center; font-size: 18px; color: var(--white); background: var(--red); }

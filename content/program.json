@@ -1,40 +1,40 @@
 {
-  "pillarsHeading": "A pipeline of well-prepared, market-literate students",
+  "pillarsHeading": "We prepare underclassmen for careers in finance",
   "pillars": [
     {
       "title": "Professional development",
-      "text": "LinkedIn, résumés, cover letters, behavioral interviews, and foundational market knowledge. The table stakes of a high-finance career, built deliberately."
+      "text": "Résumés, cover letters, LinkedIn, behavioral interviews, and the market knowledge recruiters expect."
     },
     {
       "title": "Technical training",
-      "text": "Rotations through six tracks introduce the core functions, analytical tools, and day-to-day responsibilities of each, through real exercises."
+      "text": "Practical exercises in all six tracks, covering what each job involves and the tools it uses."
     },
     {
       "title": "Mentorship and community",
       "text": "Individual feedback within your cohort, and guest speakers from the Kelley Investment Banking, Investment Management, and Wealth Management Workshops."
     }
   ],
-  "heading": "A structured, semester-long experience",
+  "heading": "How the semester works",
   "phases": [
     {
       "title": "Professional development",
       "when": "Weeks 1–4",
-      "text": "Several weeks on LinkedIn, résumés, cover letters, behavioral interviewing, and market knowledge. This is the base layer every member builds on."
+      "text": "Four weeks on résumés, LinkedIn, interviewing, and market fundamentals. Every member starts here."
     },
     {
       "title": "Track rotations",
       "when": "Weeks 5–10",
-      "text": "Members rotate through all six tracks, with hands-on exposure to the analytical tools and day-to-day work of each."
+      "text": "Members spend time in each of the six tracks, working with its analytical tools and day-to-day tasks."
     },
     {
       "title": "Selective interviews",
       "when": "Weeks 11–12",
-      "text": "A formal interview process modeled on the recruiting cycle members will actually face. Members earn placement into the cohort that best fits their interests and strengths."
+      "text": "A formal interview process modeled on the recruiting cycle members will face. Members are placed in the cohort that best fits their interests and strengths."
     },
     {
       "title": "Cohort placement",
       "when": "Ongoing",
-      "text": "Continued mentorship, technical training, and recruiting support throughout the workshop and internship process."
+      "text": "Mentorship, technical training, and recruiting support continue through the workshop and internship process."
     }
   ]
 }

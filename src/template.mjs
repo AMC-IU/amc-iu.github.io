@@ -16,9 +16,9 @@ const personName = (p) => p.linkedin
   ? `<a class="person-link" href="${esc(p.linkedin)}" ${external}>${esc(p.name)}<span class="sr"> on LinkedIn</span></a>`
   : esc(p.name);
 
-const person = (p) => `<li><strong>${personName(p)}</strong>${[p.role, p.detail].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join("")}</li>`;
-const group = (g) => `
-  <section class="group${g.wide ? " wide" : ""}">
+const person = (p, i = 0) => `<li style="--i:${i}"><strong>${personName(p)}</strong>${[p.role, p.detail].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join("")}</li>`;
+const group = (g, i = 0) => `
+  <section class="group${g.wide ? " wide" : ""}" style="--g:${i}"${g.wide ? " data-watch" : ""}>
     <h4>${esc(g.title)}${g.role ? `<span>${esc(g.role)}</span>` : ""}</h4>
     <ul style="--count:${g.members.length}">${each(g.members, person)}</ul>
   </section>`;
@@ -27,7 +27,7 @@ const group = (g) => `
 // width; the ones between them (the tracks) sit together in a grid of equal blocks.
 function directory(groups) {
   let html = "", block = [];
-  const flush = () => { if (block.length) html += `<div class="blocks">${block.map(group).join("")}</div>`; block = []; };
+  const flush = () => { if (block.length) html += `<div class="blocks" data-watch>${block.map(group).join("")}</div>`; block = []; };
   for (const g of groups.filter(hasMembers)) {
     if (g.wide) { flush(); html += group(g); } else block.push(g);
   }
@@ -125,7 +125,7 @@ ${css}</style>
 </div>
 </div>
 
-<section class="program" id="program" data-tone="coal" style="--phases:${program.phases.length}">
+<section class="program" id="program" data-nav="program" data-tone="coal" style="--phases:${program.phases.length}">
   <div class="program-view">
     <div class="program-head">
       <h2 data-watch>${line(program.heading)}</h2>
@@ -140,7 +140,8 @@ ${css}</style>
   </div>
 </section>
 
-<section class="tracks" id="tracks" data-tone="black">
+<div class="stack" id="tracks">
+<section class="tracks under" data-nav="tracks" data-tone="black">
   <h2 data-watch>${line(tracks.heading)}</h2>
   <div class="track-list"><i class="marker" aria-hidden="true"></i><ul>${each(tracks.tracks, (t, i) => `
     <li class="${i ? "" : "open"}"><h3><button type="button" id="track-${i}" aria-expanded="${!i}" aria-controls="track-panel-${i}">${esc(t.title)}</button></h3>
@@ -148,7 +149,7 @@ ${css}</style>
   </ul></div>
 </section>
 
-<section class="team" id="team" data-tone="light">
+<section class="team" id="team" data-nav="team" data-tone="light">
   <div class="section-head centred" data-watch><h2>${line("Executive board")}</h2><p>${esc(team.year)}</p></div>
   <ul class="presidents">${each(team.presidents, (p, i) => `
     <li data-watch style="--i:${i}">${p.photo ? `<div class="portrait"><img src="${rel(p.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async"></div>` : ""}
@@ -157,8 +158,10 @@ ${css}</style>
   ${directory(team.groups)}
   ${each(past, (b) => `<details class="past"><summary><span>${esc(b.year)} executive board</span><i aria-hidden="true"></i></summary>${directory(b.groups)}</details>`)}
 </section>
+</div>
 
-${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-title" data-tone="coal">
+<div class="stack">
+${testimonials.quotes.length ? `<section class="voices under" aria-labelledby="voices-title" data-tone="coal">
   <div class="voices-head"><h2 id="voices-title">${esc(testimonials.heading)}</h2>
     <div class="voices-nav"><button type="button" data-step="-1" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-step="1" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
   <div class="quotes" tabindex="0" role="group" aria-label="Member quotes">${each(testimonials.quotes, (q) => `
@@ -167,13 +170,14 @@ ${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-
   <div class="voices-bar" aria-hidden="true"><i></i></div>
 </section>` : ""}
 
-<section class="story" id="story" data-tone="light">
+<section class="story" id="story" data-nav="story" data-tone="light">
   <div class="story-body"><h2 data-watch>${line(story.heading)}</h2>
   <div class="letter">${each(story.paragraphs, (p) => `<p>${esc(p)}</p>`)}<p class="signoff">${esc(story.signoff)}</p></div></div>
-  <div class="directory"><section class="group founders"><h3>Founders</h3><ul style="--count:4">${each(story.founders, person)}</ul></section></div>
+  <div class="directory"><section class="group founders" data-watch><h3>Founders</h3><ul style="--count:4">${each(story.founders, person)}</ul></section></div>
 </section>
+</div>
 
-<section class="apply" id="apply" data-tone="black">
+<section class="apply" id="apply" data-nav="apply" data-tone="black">
   <div class="apply-bull" aria-hidden="true"><div class="bull" data-metal="images/bull-metal.webp" data-light=".9">${logo()}</div></div>
   <h2 data-watch>${line(`Apply to ${a.cohort}`)}</h2>
   <p class="apply-text">${esc(a.text)}</p>

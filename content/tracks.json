@@ -4,32 +4,32 @@
     {
       "title": "Investment Banking",
       "graphic": "merger",
-      "text": "Where strategic deals and financial innovation shape the future of industries."
+      "text": "Advising companies on mergers and acquisitions, and helping them raise capital."
     },
     {
       "title": "Equity & Credit Research",
       "graphic": "forecast",
-      "text": "Uncover market opportunities through deep analysis of the trends shaping the investment landscape."
+      "text": "Studying companies and their debt to judge what a stock or bond is worth."
     },
     {
       "title": "Sales & Trading",
       "graphic": "candles",
-      "text": "The fast-paced world of market making, risk management, and dynamic deal execution."
+      "text": "Making markets, managing risk, and trading on behalf of clients as prices move."
     },
     {
       "title": "Private Wealth Management",
       "graphic": "allocation",
-      "text": "Tailoring investment strategies to preserve and grow the wealth of high-net-worth individuals."
+      "text": "Managing investment portfolios for high-net-worth individuals and families."
     },
     {
       "title": "Commercial Real Estate",
       "graphic": "skyline",
-      "text": "Where real assets, market insight, and strategic capital decisions shape the built environment."
+      "text": "Analyzing, financing, and investing in office, retail, industrial, and apartment properties."
     },
     {
       "title": "Wealth Management",
       "graphic": "growth",
-      "text": "Personalized planning and long-term strategy that helps clients build and protect their financial futures."
+      "text": "Financial planning for clients, from retirement and insurance to taxes and long-term investing."
     }
   ]
 }

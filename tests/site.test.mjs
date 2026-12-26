@@ -41,6 +41,12 @@ test("common mistakes are caught", async () => {
     assert.ok(errors.some((e) => e.includes(hint)), `expected an error about: ${hint}`);
 });
 
+test("a missing setting is explained, not a crash", async () => {
+  const c = structuredClone(await loadContent());
+  delete c.settings.url;
+  assert.ok((await checkContent(c)).errors.some((e) => e.includes('"url"')));
+});
+
 test("the built page is complete", async () => {
   const out = path.join(await mkdtemp(path.join(os.tmpdir(), "amc-")), "dist");
   const { html } = await build({ out, today: "2026-12-26" });

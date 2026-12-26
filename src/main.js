@@ -69,8 +69,19 @@ addEventListener("beforeprint", () => {
   const stage = $(".hero-stage"), words = $(".fill-words");
   const program = $(".program"), view = $(".program-view"), run = $(".program-run"), market = $(".market"), dot = $(".market-head");
   const phases = $$(".phase"), line = market.dataset.line.split(" ").map(Number), count = phases.length;
-  const tones = $$("[data-tone]");
-  let queued = false, last = scrollY, tone = "", sideways = false, current = null, then = 0;
+  const tones = $$("[data-tone]"), links = $$("#site-nav a");
+  // Pairs of sections where the first is pinned while the next slides over it, like the opening
+  const stacks = $$(".stack").map((s) => [$(".under", s), s.lastElementChild]).filter(([a, b]) => a && a !== b);
+  const measure = new ResizeObserver((entries) => { for (const e of entries) e.target.style.setProperty("--h", e.target.offsetHeight + "px"); });
+  for (const [a] of stacks) measure.observe(a);
+  // Tabbing back to something in a pinned section must not leave it hidden under the next one
+  for (const [a, b] of [...stacks, [$(".hero"), $(".sheet")]]) a.addEventListener("focusin", ({ target }) => {
+    const spot = target.getBoundingClientRect();
+    if (!target.matches(":focus-visible") || b.getBoundingClientRect().top > spot.bottom) return;
+    const start = a.parentElement.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: Math.max(start, start + spot.top - a.getBoundingClientRect().top - innerHeight * 0.5), behavior: "instant" });
+  });
+  let queued = false, last = scrollY, tone = "", here = "", sideways = false, current = null, then = 0;
 
   // The sideways run is only used when every word of it fits on the screen.
   // Otherwise (short windows, large text, phones) the phases stack and scroll normally.
@@ -107,12 +118,21 @@ addEventListener("beforeprint", () => {
     const vh = innerHeight, y = scrollY;
 
     // Header: takes the colour of the section beneath it, leaves on the way down
-    const under = tones.findLast((el) => el.getBoundingClientRect().top <= 40)?.dataset.tone ?? "black";
+    const tops = tones.map((el) => el.getBoundingClientRect().top);
+    const under = tones[tops.findLastIndex((top) => top <= 40)]?.dataset.tone ?? "black";
     if (under !== tone) header.dataset.on = tone = under;
+    // and underlines the section being read
+    const reading = tones[tops.findLastIndex((top) => top <= vh * 0.45)]?.dataset.nav ?? "";
+    if (reading !== here) { here = reading; for (const a of links) a.toggleAttribute("data-current", a.hash === "#" + here); }
     if (Math.abs(y - last) > 6) { header.classList.toggle("away", y > last && y > vh * 0.5); last = y; }
 
     // Opening: the bull recedes while the next sheet slides over it
     if (y < vh * 1.2 && !calm) stage.style.setProperty("--out", clamp(y / vh).toFixed(3));
+
+    if (!calm) for (const [a, b] of stacks) {
+      const top = b.getBoundingClientRect().top;
+      if (top > -vh && top < vh * 1.2) a.style.setProperty("--cover", clamp((vh - top) / vh).toFixed(3));
+    }
 
     // The statement fills in word by word
     const w = words.getBoundingClientRect();
@@ -178,35 +198,6 @@ addEventListener("beforeprint", () => {
   new ResizeObserver(() => { if (wide.matches && !$(".tracks li.open")) open(items[0]); mark(); }).observe($(".track-list"));
 }
 
-// A soft light follows the pointer across the dark sections, and buttons lean toward it
-if (!calm && matchMedia("(hover: hover)").matches) {
-  for (const section of $$(".program-view, .tracks, .voices, .apply")) {
-    const glow = document.createElement("i");
-    glow.className = "glow"; glow.setAttribute("aria-hidden", "true");
-    section.prepend(glow);
-    let x = 0, y = 0, tx = 0, ty = 0, frame = 0;
-    const move = () => {
-      x += (tx - x) * 0.12; y += (ty - y) * 0.12;
-      glow.style.transform = `translate3d(${x}px,${y}px,0)`;
-      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(move) : 0;
-    };
-    section.addEventListener("pointermove", (e) => {
-      const r = section.getBoundingClientRect();
-      tx = e.clientX - r.left; ty = e.clientY - r.top;
-      if (!glow.classList.contains("on")) { x = tx; y = ty; glow.classList.add("on"); }
-      if (!frame) frame = requestAnimationFrame(move);
-    }, { passive: true });
-    section.addEventListener("pointerleave", () => glow.classList.remove("on"));
-  }
-  for (const b of $$(".button, .nav-apply")) {
-    b.addEventListener("pointermove", (e) => {
-      const r = b.getBoundingClientRect();
-      b.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 10}px ${((e.clientY - r.top) / r.height - 0.5) * 8}px`;
-    }, { passive: true });
-    b.addEventListener("pointerleave", () => { b.style.translate = ""; });
-  }
-}
-
 // Quotes
 {
   const strip = $(".quotes");
@@ -252,13 +243,4 @@ if (!calm && matchMedia("(hover: hover)").matches) {
     addEventListener("resize", sync);
     sync();
   }
-}
-
-// Marks the current section in the header
-{
-  const links = new Map($$("#site-nav a").map((a) => [a.hash.slice(1), a]));
-  const spy = new IntersectionObserver((entries) => {
-    for (const e of entries) links.get(e.target.id)?.toggleAttribute("data-current", e.isIntersecting);
-  }, { rootMargin: "-45% 0px -54% 0px" });
-  for (const id of links.keys()) { const el = document.getElementById(id); if (el) spy.observe(el); }
 }

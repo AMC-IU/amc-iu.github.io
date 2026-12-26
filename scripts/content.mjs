@@ -36,7 +36,7 @@ export async function checkContent(c, root = ROOT) {
   };
 
   need("settings", c.settings, ["name", "shortName", "school", "url", "email", "address", "intro", "searchDescription"]);
-  if (!isUrl(c.settings.url) || c.settings.url.endsWith("/")) bad("settings", `"url" must start with https:// and have no slash at the end.`);
+  if (!isUrl(c.settings.url) || c.settings.url?.endsWith("/")) bad("settings", `"url" must start with https:// and have no slash at the end.`);
 
   const a = c.application;
   need("application", a, ["cohort", "opens", "closes", "formUrl", "text"]);
