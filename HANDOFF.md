@@ -4,7 +4,7 @@ Allow half an hour, with both teams in the room.
 
 ## First-time setup (once)
 
-The code lives in the club's GitHub organization: https://github.com/AMC-IU/AMC-Website. Keep at least two owners in it, so the club is never locked out when someone graduates.
+The code lives in the club's GitHub organization: https://github.com/AMC-IU/amc-iu.github.io. The repository's name sets the site's free address, https://amc-iu.github.io, so don't rename it. Keep at least two owners in it, so the club is never locked out when someone graduates.
 
 GitHub also runs the website, through GitHub Pages, so there is no separate hosting account to pass on.
 

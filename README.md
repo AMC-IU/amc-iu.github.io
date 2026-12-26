@@ -2,6 +2,8 @@
 
 The site is one page. All of its words, names, dates and links live in the `content` folder. You can update it without knowing how to code.
 
+Live at https://amc-iu.github.io until assetmanagementclubiu.com is connected.
+
 New to this? Read this page. Taking over from last year's team? Read [HANDOFF.md](HANDOFF.md).
 
 ## Change something
