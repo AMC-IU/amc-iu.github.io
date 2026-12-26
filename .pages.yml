@@ -20,6 +20,7 @@ components:
     fields:
       - { name: title, label: Group, type: string, required: true }
       - { name: role, label: Role, type: string }
+      - { name: wide, label: Run across the full width, type: boolean, description: "Off for tracks, on for directors and recruitment" }
       - { name: members, label: Members, component: person, list: { collapsible: true } }
 
 content:

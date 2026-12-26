@@ -16,7 +16,7 @@ export function rollOver(team, past, year) {
     .filter((g) => g.members.length);
   const presidents = team.presidents.map((p) => ({ ...keep(p), detail: [p.role, p.detail].filter(Boolean).join(", ") }));
   return {
-    past: { boards: [{ year: team.year, groups: [{ title: "Presidents", role: "", members: presidents }, ...groups] }, ...past.boards] },
+    past: { boards: [{ year: team.year, groups: [{ title: "Presidents", role: "", wide: true, members: presidents }, ...groups] }, ...past.boards] },
     team: {
       year: label,
       presidents: team.presidents.map((p) => ({ name: "To be announced", role: p.role, detail: "", linkedin: "", photo: "" })),

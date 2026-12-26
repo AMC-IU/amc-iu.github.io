@@ -16,11 +16,24 @@ const personName = (p) => p.linkedin
   ? `<a class="person-link" href="${esc(p.linkedin)}" ${external}>${esc(p.name)}<span class="sr"> on LinkedIn</span></a>`
   : esc(p.name);
 
-const directory = (groups) => `<div class="directory">${each(groups.filter(hasMembers), (g) => `
-  <section class="group">
+const person = (p) => `<li><strong>${personName(p)}</strong>${[p.role, p.detail].filter(Boolean).map((s) => `<span>${esc(s)}</span>`).join("")}</li>`;
+const group = (g) => `
+  <section class="group${g.wide ? " wide" : ""}">
     <h4>${esc(g.title)}${g.role ? `<span>${esc(g.role)}</span>` : ""}</h4>
-    <ul>${each(g.members, (p) => `<li><strong>${personName(p)}</strong>${p.detail ? `<span>${esc(p.detail)}</span>` : ""}</li>`)}</ul>
-  </section>`)}</div>`;
+    <ul style="--count:${g.members.length}">${each(g.members, person)}</ul>
+  </section>`;
+
+// The board, centred and evenly spaced. Groups marked "wide" run across the full
+// width; the ones between them (the tracks) sit together in a grid of equal blocks.
+function directory(groups) {
+  let html = "", block = [];
+  const flush = () => { if (block.length) html += `<div class="blocks">${block.map(group).join("")}</div>`; block = []; };
+  for (const g of groups.filter(hasMembers)) {
+    if (g.wide) { flush(); html += group(g); } else block.push(g);
+  }
+  flush();
+  return `<div class="directory">${html}</div>`;
+}
 
 const nav = [["Program", "program"], ["Tracks", "tracks"], ["Team", "team"], ["Story", "story"]];
 
@@ -135,7 +148,7 @@ ${css}</style>
 </section>
 
 <section class="team" id="team" data-tone="light">
-  <div class="section-head" data-watch><h2>${line("Executive board")}</h2><p>${esc(team.year)}</p></div>
+  <div class="section-head centred" data-watch><h2>${line("Executive board")}</h2><p>${esc(team.year)}</p></div>
   <ul class="presidents">${each(team.presidents, (p, i) => `
     <li data-watch style="--i:${i}">${p.photo ? `<div class="portrait"><img src="${rel(p.photo)}" alt="" width="800" height="800" loading="lazy" decoding="async"></div>` : ""}
       <div class="president"><h3>${personName(p)}</h3><p><strong>${esc(p.role)}</strong>${p.detail ? `<br>${esc(p.detail)}` : ""}</p></div></li>`)}
@@ -156,7 +169,7 @@ ${testimonials.quotes.length ? `<section class="voices" aria-labelledby="voices-
 <section class="story" id="story" data-tone="light">
   <div class="story-body"><h2 data-watch>${line(story.heading)}</h2>
   <div class="letter">${each(story.paragraphs, (p) => `<p>${esc(p)}</p>`)}<p class="signoff">${esc(story.signoff)}</p></div></div>
-  <ul class="founders">${each(story.founders, (p) => `<li><strong>${personName(p)}</strong><span>${esc(p.role)}</span><span>${esc(p.detail)}</span></li>`)}</ul>
+  <div class="directory"><section class="group founders"><h4>Founders</h4><ul style="--count:4">${each(story.founders, person)}</ul></section></div>
 </section>
 
 <section class="apply" id="apply" data-tone="black">

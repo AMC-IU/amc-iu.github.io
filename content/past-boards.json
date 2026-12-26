@@ -6,6 +6,7 @@
         {
           "title": "Investment Banking",
           "role": "Co-Heads",
+          "wide": false,
           "members": [
             {
               "name": "Jack Bryan",
@@ -27,6 +28,7 @@
         {
           "title": "Equity & Credit Research",
           "role": "Co-Heads",
+          "wide": false,
           "members": [
             {
               "name": "Regan Birk",
@@ -48,6 +50,7 @@
         {
           "title": "Sales & Trading",
           "role": "Co-Heads",
+          "wide": false,
           "members": [
             {
               "name": "Colin Bruso",
@@ -69,6 +72,7 @@
         {
           "title": "Private Wealth Management",
           "role": "Co-Heads",
+          "wide": false,
           "members": [
             {
               "name": "Nate Canning",
@@ -90,15 +94,16 @@
         {
           "title": "Commercial Real Estate",
           "role": "Co-Heads",
+          "wide": false,
           "members": [
-            {
-              "name": "Connor McCarthy",
-              "linkedin": "https://www.linkedin.com/in/conner-mccarthyksb/",
-              "detail": "CREW ’28"
-            },
             {
               "name": "Tommy Jauchius",
               "linkedin": "https://www.linkedin.com/in/tommyjauchius/",
+              "detail": "CREW ’28"
+            },
+            {
+              "name": "Connor McCarthy",
+              "linkedin": "https://www.linkedin.com/in/conner-mccarthyksb/",
               "detail": "CREW ’28"
             },
             {
@@ -111,6 +116,7 @@
         {
           "title": "Wealth Management (CFP)",
           "role": "Co-Heads",
+          "wide": false,
           "members": [
             {
               "name": "Brady Bjerke",
@@ -127,6 +133,7 @@
         {
           "title": "Recruitment",
           "role": "Co-Chairs",
+          "wide": true,
           "members": [
             {
               "name": "Noah Day",
@@ -143,21 +150,12 @@
         {
           "title": "Vice Presidents",
           "role": "Cross-Track",
+          "wide": true,
           "members": [
             {
               "name": "Noah Allese",
               "linkedin": "https://www.linkedin.com/in/noah-allese-6168a4293/",
               "detail": "IMW ’28, Wells Fargo, S&T"
-            },
-            {
-              "name": "Reina Trivedi",
-              "linkedin": "https://www.linkedin.com/in/reinatrivedi/",
-              "detail": "IMW ’28, Morgan Stanley, PWM"
-            },
-            {
-              "name": "Andrew Vendt",
-              "linkedin": "https://www.linkedin.com/in/andrewvendt/",
-              "detail": "IMW ’28, Goldman Sachs, PWM"
             },
             {
               "name": "Jake Mattson",
@@ -168,6 +166,16 @@
               "name": "Hunter Peterson",
               "linkedin": "https://www.linkedin.com/in/hunter-peterson1012/",
               "detail": "IU ’28, RBC, Wealth Management (CFP)"
+            },
+            {
+              "name": "Reina Trivedi",
+              "linkedin": "https://www.linkedin.com/in/reinatrivedi/",
+              "detail": "IMW ’28, Morgan Stanley, PWM"
+            },
+            {
+              "name": "Andrew Vendt",
+              "linkedin": "https://www.linkedin.com/in/andrewvendt/",
+              "detail": "IMW ’28, Goldman Sachs, PWM"
             }
           ]
         }

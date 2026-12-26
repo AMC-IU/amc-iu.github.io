@@ -16,15 +16,9 @@
       "linkedin": ""
     },
     {
-      "name": "Theo Mager",
+      "name": "John Allen",
       "role": "Co-Founder",
-      "detail": "IBW ’26, William Blair",
-      "linkedin": ""
-    },
-    {
-      "name": "Nick Hardy",
-      "role": "Co-Founder",
-      "detail": "IU ’27, Coinbase",
+      "detail": "IMW ’27, J.P. Morgan Private Bank",
       "linkedin": ""
     },
     {
@@ -34,27 +28,33 @@
       "linkedin": ""
     },
     {
-      "name": "Patrick Zimmer",
-      "role": "Co-Founder",
-      "detail": "IMW ’27, Goldman Sachs",
-      "linkedin": ""
-    },
-    {
       "name": "Liam Grabie",
       "role": "Co-Founder",
       "detail": "IMW ’27, Goldman Sachs",
       "linkedin": ""
     },
     {
-      "name": "John Allen",
+      "name": "Nick Hardy",
       "role": "Co-Founder",
-      "detail": "IMW ’27, J.P. Morgan Private Bank",
+      "detail": "IU ’27, Coinbase",
+      "linkedin": ""
+    },
+    {
+      "name": "Theo Mager",
+      "role": "Co-Founder",
+      "detail": "IBW ’26, William Blair",
       "linkedin": ""
     },
     {
       "name": "Nikhil Morgan",
       "role": "Co-Founder",
       "detail": "IU ’27, Commerce Bank",
+      "linkedin": ""
+    },
+    {
+      "name": "Patrick Zimmer",
+      "role": "Co-Founder",
+      "detail": "IMW ’27, Goldman Sachs",
       "linkedin": ""
     }
   ]

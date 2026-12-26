@@ -20,7 +20,13 @@
     {
       "title": "Directors",
       "role": "",
+      "wide": true,
       "members": [
+        {
+          "name": "Karan Bhargava",
+          "linkedin": "",
+          "detail": "Director of Technology"
+        },
         {
           "name": "Isaac Grogg",
           "linkedin": "",
@@ -40,23 +46,14 @@
           "name": "Atharva Tiwari",
           "linkedin": "",
           "detail": "Director of Technology"
-        },
-        {
-          "name": "Karan Bhargava",
-          "linkedin": "",
-          "detail": "Director of Technology"
         }
       ]
     },
     {
       "title": "Investment Banking",
       "role": "Co-Heads",
+      "wide": false,
       "members": [
-        {
-          "name": "Nick Trimble",
-          "linkedin": "",
-          "detail": ""
-        },
         {
           "name": "Walker Bruce",
           "linkedin": "",
@@ -66,20 +63,26 @@
           "name": "Vihaan Tandon",
           "linkedin": "",
           "detail": ""
+        },
+        {
+          "name": "Nick Trimble",
+          "linkedin": "",
+          "detail": ""
         }
       ]
     },
     {
       "title": "Equity & Credit Research",
       "role": "Co-Heads",
+      "wide": false,
       "members": [
         {
-          "name": "Jack Perry",
+          "name": "Elena Lin",
           "linkedin": "",
           "detail": ""
         },
         {
-          "name": "Elena Lin",
+          "name": "Jack Perry",
           "linkedin": "",
           "detail": ""
         }
@@ -88,14 +91,15 @@
     {
       "title": "Sales & Trading",
       "role": "Co-Heads",
+      "wide": false,
       "members": [
         {
-          "name": "Ayse Kulekci",
+          "name": "Drennan Devaraj",
           "linkedin": "",
           "detail": ""
         },
         {
-          "name": "Drennan Devaraj",
+          "name": "Ayse Kulekci",
           "linkedin": "",
           "detail": ""
         },
@@ -109,6 +113,7 @@
     {
       "title": "Private Wealth Management",
       "role": "Co-Heads",
+      "wide": false,
       "members": [
         {
           "name": "Lachlan Guthrie",
@@ -116,12 +121,12 @@
           "detail": ""
         },
         {
-          "name": "Talia Zuckerman",
+          "name": "Jacob Yokoi",
           "linkedin": "",
           "detail": ""
         },
         {
-          "name": "Jacob Yokoi",
+          "name": "Talia Zuckerman",
           "linkedin": "",
           "detail": ""
         }
@@ -130,6 +135,7 @@
     {
       "title": "Commercial Real Estate",
       "role": "Co-Heads",
+      "wide": false,
       "members": [
         {
           "name": "Trey Edwards",
@@ -146,6 +152,7 @@
     {
       "title": "Wealth Management",
       "role": "Co-Heads",
+      "wide": false,
       "members": [
         {
           "name": "Jack Becker",
@@ -162,7 +169,13 @@
     {
       "title": "Recruitment",
       "role": "Co-Heads",
+      "wide": true,
       "members": [
+        {
+          "name": "Mason Garbo",
+          "linkedin": "",
+          "detail": ""
+        },
         {
           "name": "Ian Hsu",
           "linkedin": "",
@@ -170,11 +183,6 @@
         },
         {
           "name": "Jack Klein",
-          "linkedin": "",
-          "detail": ""
-        },
-        {
-          "name": "Mason Garbo",
           "linkedin": "",
           "detail": ""
         },
