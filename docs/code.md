@@ -57,4 +57,4 @@ If you add a field to a content file, add it to `.pages.yml` too, so it appears 
 
 **The font** is Mona Sans, trimmed to weights 400 to 560 and widths 100 to 106% so it loads faster. For a bolder weight, replace the file with the full one. It is free under the licence in `public/fonts/OFL.txt`.
 
-**The web address** changes by itself. Link previews and search engines get the github.io address until the club's domain is connected, then the one in `content/settings.json`.
+**The web address** comes from `content/settings.json`. If the custom domain is ever removed in GitHub, link previews and search engines switch back to the github.io address by themselves.

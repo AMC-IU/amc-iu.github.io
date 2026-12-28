@@ -15,6 +15,8 @@ Allow half an hour, with both teams in the room.
 - [ ] Move the current board into past boards. On a computer set up as in [How the code works](code.md#run-it-on-your-computer), run `npm run new-year -- 2027-2028` with the right years and save the change to GitHub. It leaves the groups empty for the new team.
 - [ ] Update the placement numbers and the line saying where they came from.
 - [ ] Add the new leads as owners in each account below. Check they can sign in before removing yourselves.
+- [ ] In GoDaddy and Outlook, change the password, the phone number for sign-in codes and the card on file.
+- [ ] Check that the domain is paid for past January 14.
 
 **Incoming team**
 
@@ -25,14 +27,15 @@ Allow half an hour, with both teams in the room.
 
 ## Accounts to pass on
 
-Fill in who holds each one. Do not write passwords here.
+Every account belongs to the club, not to a person. Update the last column each year. Never write passwords, PINs or recovery codes here, because anyone can read this page.
 
-| Account | What it is for | Held by |
+| Account | What it is for | Who has access |
 | --- | --- | --- |
-| GitHub organization, AMC-IU | The website's files, and running the site | |
-| Domain registrar | Owns assetmanagementclubiu.com and renews it each year | |
-| Outlook, assetmanagementclubiu@outlook.com | Club email and account recovery | |
-| Google Form | Applications and responses | |
+| GitHub organization, AMC-IU | The website's files, and running the site | Atharva Tiwari, Director of Technology |
+| GoDaddy | Owns assetmanagementclubiu.com and renews it each year | Signs in under the club's Outlook email |
+| Outlook, assetmanagementclubiu@outlook.com | Club email. Password resets for the other accounts come here, so protect it most | Fill in |
+| Google Form | Applications and responses | Fill in |
+| Pages CMS, app.pagescms.org | The editing forms | Anyone with access to the GitHub repository. No separate password |
 
 If the domain isn't renewed, the site goes offline and someone else can buy the name. Put the renewal date in the club calendar.
 
@@ -48,7 +51,7 @@ GitHub also runs the website, through GitHub Pages, so there is no separate host
 
 ## The club's domain
 
-assetmanagementclubiu.com is registered at GoDaddy and points at GitHub Pages. This was set up in December 2026 and needs no upkeep except renewal. **It expires every January 14.** If it lapses, the club can lose the address, so keep auto-renew on and the card up to date.
+assetmanagementclubiu.com is registered at GoDaddy, in an account under the club's name and email, and points at GitHub Pages. This was set up in December 2026 and needs no upkeep except renewal. **It expires every January 14.** If it lapses, the club can lose the address, so keep auto-renew on and the card up to date.
 
 These records in GoDaddy make it work. Leave them alone unless the site moves to another host:
 
