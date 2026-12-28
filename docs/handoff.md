@@ -59,6 +59,7 @@ These records in GoDaddy make it work. Leave them alone unless the site moves to
 | A | @ | `185.199.109.153` |
 | A | @ | `185.199.110.153` |
 | A | @ | `185.199.111.153` |
+| TXT | _github-pages-challenge-AMC-IU | A code from GitHub. It proves the club owns the domain, so nobody else can use it on GitHub |
 
 In GitHub, the address is set in the repository's Settings, under Pages. If the domain ever stops working, clear the "Custom domain" box there and the site goes back to https://amc-iu.github.io.
 
