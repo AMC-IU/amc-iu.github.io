@@ -31,7 +31,7 @@ You don't need to know how to code. There are two ways to make a change, and bot
 
 ## Good to know
 
-**Applications open and close by themselves.** The page reads the two dates and shows "open January 1", then the form button, then "closed". The last day counts as open, in Bloomington time. To see another day, add it to the address: https://amc-iu.github.io/?preview-date=2027-01-10. The Google Form has its own on and off switch, so check that too.
+**Applications open and close by themselves.** The page reads the two dates and shows "open January 1", then the form button, then "closed". The last day counts as open, in Bloomington time. To see another day, add it to the address: https://www.assetmanagementclubiu.com/?preview-date=2027-01-10. The Google Form has its own on and off switch, so check that too.
 
 **LinkedIn links** look like `https://www.linkedin.com/in/their-name/`. Leave the field blank and the name shows without a link.
 

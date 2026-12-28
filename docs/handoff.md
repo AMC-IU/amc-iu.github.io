@@ -5,7 +5,7 @@ Allow half an hour, with both teams in the room.
 - [Every year](#every-year): the checklist for both teams
 - [Accounts to pass on](#accounts-to-pass-on): who holds what
 - [Setting up](#setting-up-once): done once
-- [Connecting the club's domain](#connecting-assetmanagementclubiucom-once): done once
+- [The club's domain](#the-clubs-domain): renewal and settings
 - [What the free hosting allows](#what-the-free-hosting-allows)
 
 ## Every year
@@ -46,13 +46,11 @@ GitHub also runs the website, through GitHub Pages, so there is no separate host
 2. Keep the repository public, or the free site stops working. Never put passwords in it, or members' private details without their permission.
 3. Sign in at https://app.pagescms.org with GitHub and give it access to this repository.
 
-## Connecting assetmanagementclubiu.com (once)
+## The club's domain
 
-The site runs on its free github.io address until this is done.
+assetmanagementclubiu.com is registered at GoDaddy and points at GitHub Pages. This was set up in December 2026 and needs no upkeep except renewal. **It expires every January 14.** If it lapses, the club can lose the address, so keep auto-renew on and the card up to date.
 
-1. In the organization's Settings, open Pages and verify the domain. This stops anyone else from claiming it.
-2. In the repository's Settings, open Pages, enter `www.assetmanagementclubiu.com` under Custom domain and save.
-3. Where the domain's DNS is managed, replace the old website records with these. Leave any email (MX or TXT) records alone.
+These records in GoDaddy make it work. Leave them alone unless the site moves to another host:
 
 | Type | Name | Value |
 | --- | --- | --- |
@@ -62,8 +60,7 @@ The site runs on its free github.io address until this is done.
 | A | @ | `185.199.110.153` |
 | A | @ | `185.199.111.153` |
 
-4. When GitHub shows the domain as working, tick "Enforce HTTPS". It can take up to a day to become available.
-5. Under the Actions tab, open "Website" and press "Run workflow", so link previews and search engines pick up the new address.
+In GitHub, the address is set in the repository's Settings, under Pages. If the domain ever stops working, clear the "Custom domain" box there and the site goes back to https://amc-iu.github.io.
 
 ## What the free hosting allows
 

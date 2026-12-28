@@ -2,9 +2,9 @@
 
 The website of the Asset Management Club at Indiana University. One page, no monthly cost, and nothing to install to update it.
 
-**Live site:** https://amc-iu.github.io
+**Live site:** https://www.assetmanagementclubiu.com
 
-[![The opening screen of the site](docs/screenshot.jpg)](https://amc-iu.github.io)
+[![The opening screen of the site](docs/screenshot.jpg)](https://www.assetmanagementclubiu.com)
 
 ## Start here
 
